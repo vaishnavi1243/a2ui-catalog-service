@@ -1,0 +1,251 @@
+{
+  "table_only": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-dd23e924-08ee-5b2e-8796-1d0c5c55f422",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "table"
+            ]
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          }
+        ],
+        "dataModel": {
+          "table": {
+            "caption": "Revenue by business unit, FY2025 (INR million)",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Revenue (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "facts",
+                "label": "Facts used",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "1420.245",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-02",
+                "value": "2475.705",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-03",
+                "value": "1903.656",
+                "facts": "12 facts, 12 periods"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "chart_only": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-dd23e924-08ee-5b2e-8796-1d0c5c55f422",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "chart"
+            ]
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            },
+            "orientation": "VERTICAL",
+            "drillEvent": "ask_follow_up",
+            "drillHint": "Click a bar to see that business unit by month."
+          }
+        ],
+        "dataModel": {
+          "chart": {
+            "title": "Revenue by business unit, FY2025",
+            "unit": "INR million",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "1420.245",
+                "drill": "revenue_unit_bu_01"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705",
+                "drill": "revenue_unit_bu_02"
+              },
+              {
+                "label": "BU-03",
+                "value": "1903.656",
+                "drill": "revenue_unit_bu_03"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "kpi_and_chart": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-dd23e924-08ee-5b2e-8796-1d0c5c55f422",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "kpi",
+              "chart"
+            ]
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            },
+            "actions": [
+              "followup_1",
+              "followup_2"
+            ]
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            },
+            "orientation": "VERTICAL",
+            "drillEvent": "ask_follow_up",
+            "drillHint": "Click a bar to see that business unit by month."
+          },
+          {
+            "id": "followup_1",
+            "component": "FollowUpButton",
+            "label": "By month",
+            "action": {
+              "event": {
+                "name": "ask_follow_up",
+                "context": {
+                  "question": "revenue_by_month"
+                }
+              }
+            }
+          },
+          {
+            "id": "followup_2",
+            "component": "FollowUpButton",
+            "label": "Company total",
+            "action": {
+              "event": {
+                "name": "ask_follow_up",
+                "context": {
+                  "question": "revenue_total"
+                }
+              }
+            }
+          }
+        ],
+        "dataModel": {
+          "kpi": {
+            "title": "Revenue by business unit",
+            "subtitle": "FY2025 \u00b7 INR million",
+            "highlights": [
+              {
+                "label": "Highest",
+                "value": "BU-02 \u00b7 2475.705"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-01 \u00b7 1420.245"
+              },
+              {
+                "label": "Business units",
+                "value": "3"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Revenue by business unit, FY2025",
+            "unit": "INR million",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "1420.245",
+                "drill": "revenue_unit_bu_01"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705",
+                "drill": "revenue_unit_bu_02"
+              },
+              {
+                "label": "BU-03",
+                "value": "1903.656",
+                "drill": "revenue_unit_bu_03"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

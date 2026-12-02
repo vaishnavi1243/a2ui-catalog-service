@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arka:catalog:analytics:1.3.0",
+  "protocolVersion": "1.0",
+  "title": "ARKA Analytics Catalog",
+  "description": "The ARKA analytics components for A2UI v1.0, served exactly as ARKA's catalogue contract defines them.",
+  "catalogId": "urn:arka:catalog:analytics:1.3.0",
+  "components": {
+    "Column": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "Column"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "Text"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Notice": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "Notice"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "INFO",
+            "WARNING",
+            "ERROR"
+          ]
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        }
+      },
+      "required": [
+        "component",
+        "tone",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "KpiCard": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "KpiCard"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "subtitle": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "highlights": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "delta": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "actions": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "subtitle",
+        "highlights"
+      ],
+      "unevaluatedProperties": false
+    },
+    "FollowUpButton": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "FollowUpButton"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Defines an interaction handler that can either trigger an agent-side event or execute a local renderer-side function."
+        }
+      },
+      "required": [
+        "component",
+        "label",
+        "action"
+      ],
+      "unevaluatedProperties": false
+    },
+    "DataTable": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "DataTable"
+        },
+        "caption": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "columns": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "rows": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "caption",
+        "columns",
+        "rows"
+      ],
+      "unevaluatedProperties": false
+    },
+    "BarChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "BarChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "bars": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "VERTICAL",
+            "HORIZONTAL"
+          ]
+        },
+        "drillEvent": {
+          "type": "string"
+        },
+        "drillHint": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "bars"
+      ],
+      "unevaluatedProperties": false
+    },
+    "LineChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "LineChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "categories": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "series": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "target": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "categories",
+        "series"
+      ],
+      "unevaluatedProperties": false
+    },
+    "VegaLiteChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "VegaLiteChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "description": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "mark": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "line",
+            "area",
+            "point",
+            "rect"
+          ]
+        },
+        "encoding": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "nominal",
+                    "ordinal",
+                    "quantitative",
+                    "temporal"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "field",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "y": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "nominal",
+                    "ordinal",
+                    "quantitative",
+                    "temporal"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "field",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "color": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "nominal",
+                    "ordinal",
+                    "quantitative",
+                    "temporal"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "field",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "mark",
+        "encoding",
+        "data"
+      ],
+      "unevaluatedProperties": false
+    },
+    "FlourishChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "FlourishChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "description": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "visualizationId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}$"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "sankey"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "visualizationId",
+        "template"
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "anyFunction": {
+      "not": {}
+    },
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Notice"
+        },
+        {
+          "$ref": "#/components/KpiCard"
+        },
+        {
+          "$ref": "#/components/FollowUpButton"
+        },
+        {
+          "$ref": "#/components/DataTable"
+        },
+        {
+          "$ref": "#/components/BarChart"
+        },
+        {
+          "$ref": "#/components/LineChart"
+        },
+        {
+          "$ref": "#/components/VegaLiteChart"
+        },
+        {
+          "$ref": "#/components/FlourishChart"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    }
+  }
+}

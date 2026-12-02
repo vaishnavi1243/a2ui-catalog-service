@@ -1,0 +1,42 @@
+# Example only: copy to docker-compose.yml and adapt. Nothing secret is in this file.
+#
+#   mkdir -p secrets && chmod 700 secrets
+#   printf '{"%s": {"name": "admin", "role": "admin"}}' "$(openssl rand -hex 24)" > secrets/catalog-keys.json
+#   chmod 600 secrets/catalog-keys.json            # the key is in this file: store the digest instead if you prefer
+#   docker compose -f docker-compose.example.yml up --build
+services:
+  catalog:
+    build: .
+    image: a2ui-catalog-service:local
+    ports:
+      - "127.0.0.1:8000:8000"        # publish on loopback; put a TLS-terminating proxy in front
+    environment:
+      CATALOG_AUTH_MODE: writes      # reads open, writes need a key; use `all` to protect reads too
+      CATALOG_AUTH_KEYS_FILE: /run/secrets/catalog_keys
+      CATALOG_MAX_BODY_BYTES: "1048576"
+      CATALOG_WRITE_RATE_LIMIT: "60"          # write requests per minute per key
+    secrets:
+      - catalog_keys
+    volumes:
+      - catalog-data:/var/lib/a2ui-catalog    # component + version stores and audit.jsonl: back this up
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2).status == 200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+
+secrets:
+  catalog_keys:
+    file: ./secrets/catalog-keys.json
+
+volumes:
+  catalog-data:

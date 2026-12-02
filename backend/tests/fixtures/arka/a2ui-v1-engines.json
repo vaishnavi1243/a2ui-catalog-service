@@ -1,0 +1,105 @@
+{
+  "$comment": "Message sets for the visualization-engine components (VegaLiteChart, FlourishChart). SHAPE examples only: the Flourish id is not a real published visualization.",
+  "vega_lite_bar": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-engines-vega",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "vl"
+            ]
+          },
+          {
+            "id": "vl",
+            "component": "VegaLiteChart",
+            "title": {
+              "@path": "/vl/title"
+            },
+            "description": {
+              "@path": "/vl/description"
+            },
+            "unit": {
+              "@path": "/vl/unit"
+            },
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "businessUnit",
+                "type": "nominal",
+                "title": "Business unit"
+              },
+              "y": {
+                "field": "revenue",
+                "type": "quantitative",
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "@path": "/vl/data"
+            }
+          }
+        ],
+        "dataModel": {
+          "vl": {
+            "title": "Revenue by business unit, FY2025",
+            "description": "Revenue by business unit for FY2025, in INR million.",
+            "unit": "INR million",
+            "data": [
+              {
+                "businessUnit": "BU-01",
+                "revenue": "1420.245"
+              },
+              {
+                "businessUnit": "BU-02",
+                "revenue": "2475.705"
+              },
+              {
+                "businessUnit": "BU-03",
+                "revenue": "1903.656"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "flourish_sankey": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-engines-flourish",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "flow"
+            ]
+          },
+          {
+            "id": "flow",
+            "component": "FlourishChart",
+            "title": {
+              "@path": "/flow/title"
+            },
+            "visualizationId": "1234567",
+            "template": "sankey"
+          }
+        ],
+        "dataModel": {
+          "flow": {
+            "title": "Order flow (shape example: not a real published visualization)"
+          }
+        }
+      }
+    }
+  ]
+}

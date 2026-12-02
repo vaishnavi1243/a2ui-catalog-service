@@ -1,0 +1,1534 @@
+{
+  "$comment": "A2UI v1.0 messages compiled from contracts/fixtures/anl/ask-surface-examples.json by runtime.domain.a2ui_compile and validated by the official Python SDK against the analytics catalogue. Services/runtime tests keep this file equal to the compiler's output; the A2UI catalogue package renders it. Synthetic and DEMONSTRATION data only.",
+  "answered": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Revenue for FY2025 was highest in BU-02 (INR 2475.705 million) and lowest in BU-01 (INR 1420.245 million)."
+          },
+          "kpi": {
+            "title": "Revenue by business unit",
+            "subtitle": "FY2025 · INR million",
+            "highlights": [
+              {
+                "label": "Highest",
+                "value": "BU-02 · 2475.705"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-01 · 1420.245"
+              },
+              {
+                "label": "Business units",
+                "value": "3"
+              }
+            ]
+          },
+          "table": {
+            "caption": "Revenue by business unit, FY2025 (INR million)",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Revenue (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "facts",
+                "label": "Facts used",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "1420.245",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-02",
+                "value": "2475.705",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-03",
+                "value": "1903.656",
+                "facts": "12 facts, 12 periods"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Revenue by business unit, FY2025",
+            "unit": "INR million",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "1420.245"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705"
+              },
+              {
+                "label": "BU-03",
+                "value": "1903.656"
+              }
+            ]
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_aggregate@0.1.0 over this organization's stored facts (36 facts, snapshot sha256:fc144903da45). Development data; values are exact and not rounded."
+          }
+        }
+      }
+    }
+  ],
+  "unsupported": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "state"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "state",
+            "component": "Notice",
+            "tone": "WARNING",
+            "text": {
+              "@path": "/state/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Revenue can be broken down by business unit only."
+          },
+          "state": {
+            "text": "UNSUPPORTED"
+          }
+        }
+      }
+    }
+  ],
+  "no_data": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "state"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "state",
+            "component": "Notice",
+            "tone": "WARNING",
+            "text": {
+              "@path": "/state/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "No revenue data is available for this organization and period."
+          },
+          "state": {
+            "text": "NO_DATA"
+          }
+        }
+      }
+    }
+  ],
+  "incomplete": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "state"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "state",
+            "component": "Notice",
+            "tone": "WARNING",
+            "text": {
+              "@path": "/state/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "The calculation could not cover every business unit and period."
+          },
+          "state": {
+            "text": "INCOMPLETE"
+          }
+        }
+      }
+    }
+  ],
+  "definition_unavailable": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "state"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "state",
+            "component": "Notice",
+            "tone": "WARNING",
+            "text": {
+              "@path": "/state/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "The approved definition of Revenue is not available in the selected workspace, so nothing was calculated. Choose a workspace that has it, or ask the semantic owner to publish it."
+          },
+          "state": {
+            "text": "DEFINITION_UNAVAILABLE"
+          }
+        }
+      }
+    }
+  ],
+  "total": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Total revenue for FY2025 was INR 5799.606 million across 3 business units."
+          },
+          "kpi": {
+            "title": "Total revenue",
+            "subtitle": "FY2025 · INR million",
+            "highlights": [
+              {
+                "label": "Total",
+                "value": "INR 5799.606 million"
+              },
+              {
+                "label": "Business units",
+                "value": "3"
+              }
+            ]
+          },
+          "table": {
+            "caption": "Revenue by business unit, FY2025 (INR million)",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Revenue (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "facts",
+                "label": "Facts used",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "1420.245",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-02",
+                "value": "2475.705",
+                "facts": "12 facts, 12 periods"
+              },
+              {
+                "member": "BU-03",
+                "value": "1903.656",
+                "facts": "12 facts, 12 periods"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Revenue by business unit, FY2025",
+            "unit": "INR million",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "1420.245"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705"
+              },
+              {
+                "label": "BU-03",
+                "value": "1903.656"
+              }
+            ]
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_series@0.1.0 over this organization's stored facts (36 facts, snapshot sha256:248d4076ab39). Development data; values are exact and not rounded."
+          }
+        }
+      }
+    }
+  ],
+  "monthly": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "line",
+              "table",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "line",
+            "component": "LineChart",
+            "title": {
+              "@path": "/line/title"
+            },
+            "unit": {
+              "@path": "/line/unit"
+            },
+            "categories": {
+              "@path": "/line/categories"
+            },
+            "series": {
+              "@path": "/line/series"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Monthly revenue for FY2025 for 3 business units; the total for the year was INR 5799.606 million."
+          },
+          "kpi": {
+            "title": "Monthly revenue by business unit",
+            "subtitle": "FY2025 · INR million",
+            "highlights": [
+              {
+                "label": "Total",
+                "value": "INR 5799.606 million"
+              },
+              {
+                "label": "Business units",
+                "value": "3"
+              },
+              {
+                "label": "Months",
+                "value": "12"
+              }
+            ]
+          },
+          "line": {
+            "title": "Monthly revenue by business unit, FY2025",
+            "unit": "INR million",
+            "categories": [
+              "FY2025-P01",
+              "FY2025-P02",
+              "FY2025-P03",
+              "FY2025-P04",
+              "FY2025-P05",
+              "FY2025-P06",
+              "FY2025-P07",
+              "FY2025-P08",
+              "FY2025-P09",
+              "FY2025-P10",
+              "FY2025-P11",
+              "FY2025-P12"
+            ],
+            "series": [
+              {
+                "name": "BU-01",
+                "points": [
+                  "106.653",
+                  "101.115",
+                  "108.420",
+                  "113.992",
+                  "121.377",
+                  "117.316",
+                  "113.564",
+                  "119.439",
+                  "121.692",
+                  "123.849",
+                  "135.919",
+                  "136.909"
+                ]
+              },
+              {
+                "name": "BU-02",
+                "points": [
+                  "185.917",
+                  "182.087",
+                  "191.218",
+                  "192.080",
+                  "204.824",
+                  "203.541",
+                  "199.223",
+                  "207.791",
+                  "207.358",
+                  "221.205",
+                  "233.916",
+                  "246.545"
+                ]
+              },
+              {
+                "name": "BU-03",
+                "points": [
+                  "143.897",
+                  "136.069",
+                  "144.858",
+                  "156.415",
+                  "153.934",
+                  "158.625",
+                  "156.333",
+                  "158.780",
+                  "160.789",
+                  "173.735",
+                  "177.675",
+                  "182.546"
+                ]
+              }
+            ]
+          },
+          "table": {
+            "caption": "Monthly revenue by business unit, FY2025 (INR million)",
+            "columns": [
+              {
+                "key": "period",
+                "label": "Period",
+                "align": "left"
+              },
+              {
+                "key": "unit1",
+                "label": "BU-01",
+                "align": "right"
+              },
+              {
+                "key": "unit2",
+                "label": "BU-02",
+                "align": "right"
+              },
+              {
+                "key": "unit3",
+                "label": "BU-03",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "period": "FY2025-P01",
+                "unit1": "106.653",
+                "unit2": "185.917",
+                "unit3": "143.897"
+              },
+              {
+                "period": "FY2025-P02",
+                "unit1": "101.115",
+                "unit2": "182.087",
+                "unit3": "136.069"
+              },
+              {
+                "period": "FY2025-P03",
+                "unit1": "108.420",
+                "unit2": "191.218",
+                "unit3": "144.858"
+              },
+              {
+                "period": "FY2025-P04",
+                "unit1": "113.992",
+                "unit2": "192.080",
+                "unit3": "156.415"
+              },
+              {
+                "period": "FY2025-P05",
+                "unit1": "121.377",
+                "unit2": "204.824",
+                "unit3": "153.934"
+              },
+              {
+                "period": "FY2025-P06",
+                "unit1": "117.316",
+                "unit2": "203.541",
+                "unit3": "158.625"
+              },
+              {
+                "period": "FY2025-P07",
+                "unit1": "113.564",
+                "unit2": "199.223",
+                "unit3": "156.333"
+              },
+              {
+                "period": "FY2025-P08",
+                "unit1": "119.439",
+                "unit2": "207.791",
+                "unit3": "158.780"
+              },
+              {
+                "period": "FY2025-P09",
+                "unit1": "121.692",
+                "unit2": "207.358",
+                "unit3": "160.789"
+              },
+              {
+                "period": "FY2025-P10",
+                "unit1": "123.849",
+                "unit2": "221.205",
+                "unit3": "173.735"
+              },
+              {
+                "period": "FY2025-P11",
+                "unit1": "135.919",
+                "unit2": "233.916",
+                "unit3": "177.675"
+              },
+              {
+                "period": "FY2025-P12",
+                "unit1": "136.909",
+                "unit2": "246.545",
+                "unit3": "182.546"
+              },
+              {
+                "period": "Total",
+                "unit1": "1420.245",
+                "unit2": "2475.705",
+                "unit3": "1903.656"
+              }
+            ]
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_series@0.1.0 over this organization's stored facts (36 facts, snapshot sha256:248d4076ab39). Development data; values are exact and not rounded."
+          }
+        }
+      }
+    }
+  ],
+  "gross_profit_margin": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "method",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "method",
+            "component": "Notice",
+            "tone": "INFO",
+            "text": {
+              "@path": "/method/text"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Gross profit margin for FY2025 was 38.26% for the company; highest in BU-02 (41.66%) and lowest in BU-03 (33.83%). Demonstration method."
+          },
+          "kpi": {
+            "title": "Gross profit margin",
+            "subtitle": "FY2025 · % · demonstration method",
+            "highlights": [
+              {
+                "label": "Company",
+                "value": "38.26%"
+              },
+              {
+                "label": "Highest",
+                "value": "BU-02 · 41.66%"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-03 · 33.83%"
+              }
+            ]
+          },
+          "table": {
+            "caption": "Gross profit margin by business unit, FY2025",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Gross profit margin (%)",
+                "align": "right"
+              },
+              {
+                "key": "revenue",
+                "label": "Revenue (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "cost_of_sales",
+                "label": "Cost of sales (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "gross_profit",
+                "label": "Gross profit (INR million)",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "38.28",
+                "revenue": "1420.245",
+                "cost_of_sales": "876.544",
+                "gross_profit": "543.701"
+              },
+              {
+                "member": "BU-02",
+                "value": "41.66",
+                "revenue": "2475.705",
+                "cost_of_sales": "1444.334",
+                "gross_profit": "1031.371"
+              },
+              {
+                "member": "BU-03",
+                "value": "33.83",
+                "revenue": "1903.656",
+                "cost_of_sales": "1259.720",
+                "gross_profit": "643.936"
+              },
+              {
+                "member": "Company",
+                "value": "38.26",
+                "revenue": "5799.606",
+                "cost_of_sales": "3580.598",
+                "gross_profit": "2219.008"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Gross profit margin by business unit, FY2025",
+            "unit": "percent",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "38.28"
+              },
+              {
+                "label": "BU-02",
+                "value": "41.66"
+              },
+              {
+                "label": "BU-03",
+                "value": "33.83"
+              }
+            ]
+          },
+          "method": {
+            "text": "Demonstration method, not an owner-approved definition: (revenue - cost of sales) / revenue * 100. Each figure is calculated from exact sums and rounded once to 2 decimals."
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_kpi@0.1.0 over this organization's stored facts (72 facts, method sha256:dc31712116bf). Development data and a demonstration method."
+          }
+        }
+      }
+    }
+  ],
+  "ebitda_margin": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "method",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "method",
+            "component": "Notice",
+            "tone": "INFO",
+            "text": {
+              "@path": "/method/text"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "EBITDA margin for FY2025 was 21.75% for the company; highest in BU-02 (26.45%) and lowest in BU-03 (15.89%). Demonstration method."
+          },
+          "kpi": {
+            "title": "EBITDA margin",
+            "subtitle": "FY2025 · % · demonstration method",
+            "highlights": [
+              {
+                "label": "Company",
+                "value": "21.75%"
+              },
+              {
+                "label": "Highest",
+                "value": "BU-02 · 26.45%"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-03 · 15.89%"
+              }
+            ]
+          },
+          "table": {
+            "caption": "EBITDA margin by business unit, FY2025",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "EBITDA margin (%)",
+                "align": "right"
+              },
+              {
+                "key": "revenue",
+                "label": "Revenue (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "cost_of_sales",
+                "label": "Cost of sales (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "operating_expense",
+                "label": "Operating expenses (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "ebitda",
+                "label": "EBITDA (INR million)",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "21.40",
+                "revenue": "1420.245",
+                "cost_of_sales": "876.544",
+                "operating_expense": "239.755",
+                "ebitda": "303.946"
+              },
+              {
+                "member": "BU-02",
+                "value": "26.45",
+                "revenue": "2475.705",
+                "cost_of_sales": "1444.334",
+                "operating_expense": "376.550",
+                "ebitda": "654.821"
+              },
+              {
+                "member": "BU-03",
+                "value": "15.89",
+                "revenue": "1903.656",
+                "cost_of_sales": "1259.720",
+                "operating_expense": "341.480",
+                "ebitda": "302.456"
+              },
+              {
+                "member": "Company",
+                "value": "21.75",
+                "revenue": "5799.606",
+                "cost_of_sales": "3580.598",
+                "operating_expense": "957.785",
+                "ebitda": "1261.223"
+              }
+            ]
+          },
+          "chart": {
+            "title": "EBITDA margin by business unit, FY2025",
+            "unit": "percent",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "21.40"
+              },
+              {
+                "label": "BU-02",
+                "value": "26.45"
+              },
+              {
+                "label": "BU-03",
+                "value": "15.89"
+              }
+            ]
+          },
+          "method": {
+            "text": "Demonstration method, not an owner-approved definition: (revenue - cost of sales - operating expenses) / revenue * 100. Each figure is calculated from exact sums and rounded once to 2 decimals."
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_kpi@0.1.0 over this organization's stored facts (108 facts, method sha256:eaa7a8e15cce). Development data and a demonstration method."
+          }
+        }
+      }
+    }
+  ],
+  "days_sales_outstanding": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "method",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "method",
+            "component": "Notice",
+            "tone": "INFO",
+            "text": {
+              "@path": "/method/text"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Days sales outstanding for FY2025 was 49.82 days for the company; highest in BU-02 (53.23 days) and lowest in BU-03 (45.63 days). Demonstration method."
+          },
+          "kpi": {
+            "title": "Days sales outstanding",
+            "subtitle": "FY2025 · days · demonstration method",
+            "highlights": [
+              {
+                "label": "Company",
+                "value": "49.82 days"
+              },
+              {
+                "label": "Highest",
+                "value": "BU-02 · 53.23 days"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-03 · 45.63 days"
+              }
+            ]
+          },
+          "table": {
+            "caption": "Days sales outstanding by business unit, FY2025",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Days sales outstanding (days)",
+                "align": "right"
+              },
+              {
+                "key": "receivables_sum",
+                "label": "Sum of month-end receivables (INR million)",
+                "align": "right"
+              },
+              {
+                "key": "credit_sales",
+                "label": "Credit sales (INR million)",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "48.66",
+                "receivables_sum": "1590.556",
+                "credit_sales": "994.169"
+              },
+              {
+                "member": "BU-02",
+                "value": "53.23",
+                "receivables_sum": "3249.393",
+                "credit_sales": "1856.779"
+              },
+              {
+                "member": "BU-03",
+                "value": "45.63",
+                "receivables_sum": "1856.299",
+                "credit_sales": "1237.377"
+              },
+              {
+                "member": "Company",
+                "value": "49.82",
+                "receivables_sum": "6696.248",
+                "credit_sales": "4088.325"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Days sales outstanding by business unit, FY2025",
+            "unit": "days",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "48.66"
+              },
+              {
+                "label": "BU-02",
+                "value": "53.23"
+              },
+              {
+                "label": "BU-03",
+                "value": "45.63"
+              }
+            ]
+          },
+          "method": {
+            "text": "Demonstration method, not an owner-approved definition: average month-end receivables / credit sales * days in year. Each figure is calculated from exact sums and rounded once to 2 decimals."
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_kpi@0.1.0 over this organization's stored facts (72 facts, method sha256:03227af9d7e9). Development data and a demonstration method."
+          }
+        }
+      }
+    }
+  ],
+  "cash_conversion_cycle": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+        "catalogId": "urn:arka:catalog:analytics:1.3.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "headline",
+              "kpi",
+              "table",
+              "chart",
+              "method",
+              "explanation"
+            ]
+          },
+          {
+            "id": "headline",
+            "component": "Text",
+            "text": {
+              "@path": "/headline/text"
+            }
+          },
+          {
+            "id": "kpi",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi/title"
+            },
+            "subtitle": {
+              "@path": "/kpi/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi/highlights"
+            }
+          },
+          {
+            "id": "table",
+            "component": "DataTable",
+            "caption": {
+              "@path": "/table/caption"
+            },
+            "columns": {
+              "@path": "/table/columns"
+            },
+            "rows": {
+              "@path": "/table/rows"
+            }
+          },
+          {
+            "id": "chart",
+            "component": "BarChart",
+            "title": {
+              "@path": "/chart/title"
+            },
+            "unit": {
+              "@path": "/chart/unit"
+            },
+            "bars": {
+              "@path": "/chart/bars"
+            }
+          },
+          {
+            "id": "method",
+            "component": "Notice",
+            "tone": "INFO",
+            "text": {
+              "@path": "/method/text"
+            }
+          },
+          {
+            "id": "explanation",
+            "component": "Text",
+            "text": {
+              "@path": "/explanation/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "headline": {
+            "text": "Cash conversion cycle for FY2025 was 61.15 days for the company; highest in BU-03 (62.37 days) and lowest in BU-02 (59.33 days). Demonstration method."
+          },
+          "kpi": {
+            "title": "Cash conversion cycle",
+            "subtitle": "FY2025 · days · demonstration method",
+            "highlights": [
+              {
+                "label": "Company",
+                "value": "61.15 days"
+              },
+              {
+                "label": "Highest",
+                "value": "BU-03 · 62.37 days"
+              },
+              {
+                "label": "Lowest",
+                "value": "BU-02 · 59.33 days"
+              }
+            ]
+          },
+          "table": {
+            "caption": "Cash conversion cycle by business unit, FY2025",
+            "columns": [
+              {
+                "key": "member",
+                "label": "Business unit",
+                "align": "left"
+              },
+              {
+                "key": "value",
+                "label": "Cash conversion cycle (days)",
+                "align": "right"
+              },
+              {
+                "key": "dio",
+                "label": "Inventory days, DIO (days)",
+                "align": "right"
+              },
+              {
+                "key": "dso",
+                "label": "Receivable days, DSO (days)",
+                "align": "right"
+              },
+              {
+                "key": "dpo",
+                "label": "Payable days, DPO (days)",
+                "align": "right"
+              }
+            ],
+            "rows": [
+              {
+                "member": "BU-01",
+                "value": "60.82",
+                "dio": "41.06",
+                "dso": "48.66",
+                "dpo": "28.90"
+              },
+              {
+                "member": "BU-02",
+                "value": "59.33",
+                "dio": "38.03",
+                "dso": "53.23",
+                "dpo": "31.93"
+              },
+              {
+                "member": "BU-03",
+                "value": "62.37",
+                "dio": "44.11",
+                "dso": "45.63",
+                "dpo": "27.37"
+              },
+              {
+                "member": "Company",
+                "value": "61.15",
+                "dio": "40.91",
+                "dso": "49.82",
+                "dpo": "29.58"
+              }
+            ]
+          },
+          "chart": {
+            "title": "Cash conversion cycle by business unit, FY2025",
+            "unit": "days",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "60.82"
+              },
+              {
+                "label": "BU-02",
+                "value": "59.33"
+              },
+              {
+                "label": "BU-03",
+                "value": "62.37"
+              }
+            ]
+          },
+          "method": {
+            "text": "Demonstration method, not an owner-approved definition: DIO + DSO - DPO; DIO = average inventory / cost of sales * days; DSO = average receivables / credit sales * days; DPO = average payables / cost of sales * days; each rounded to 2 decimals before they are combined. Each figure is calculated from exact sums and rounded once to 2 decimals."
+          },
+          "explanation": {
+            "text": "Calculated by analytics.flow_kpi@0.1.0 over this organization's stored facts (180 facts, method sha256:af647fe9700d). Development data and a demonstration method."
+          }
+        }
+      }
+    }
+  ]
+}
