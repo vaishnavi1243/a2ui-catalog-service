@@ -140,7 +140,7 @@ def test_metrics_text_parses_and_counters_move(tmp_path):
     assert m['catalog_publishes_total{kind="catalogue_version"}'] == 1 and m['catalog_publishes_total{kind="component"}'] == 1
     assert m['catalog_audit_writes_total{phase="pending"}'] == 4 and m['catalog_audit_writes_total{phase="final"}'] == 4
     assert m['catalog_catalogues'] == 2 and m['catalog_versions{catalog="default"}'] == 1 and m['catalog_versions{catalog="arka"}'] == 0
-    assert m['catalog_components{catalog="arka"}'] == 10 and m['catalog_components{catalog="default"}'] == 22  # 21 + the published Mx
+    assert m['catalog_components{catalog="arka"}'] == 13 and m['catalog_components{catalog="default"}'] == 22  # 21 + the published Mx
     assert m['catalog_ready'] == 1
     key = 'catalog_http_request_duration_seconds_count{method="GET",route="/api/v1/catalogs/{catalog}/components"}'
     assert m[key] == 2 and m['catalog_http_request_duration_seconds_sum{method="GET",route="/api/v1/catalogs/{catalog}/components"}'] > 0

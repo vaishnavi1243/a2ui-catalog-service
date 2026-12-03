@@ -17,7 +17,7 @@ from app.catalog.models import ComponentExample, PropertyMeta
 
 OWNER = "arka"
 # Every component carries the version of the catalogue release its contract was taken from.
-COMPONENT_VERSION = "1.4.0"
+COMPONENT_VERSION = "1.5.0"
 ARKA_FOLLOW_UP_EVENT = "ask_follow_up"  # the A2UI action event ARKA's FollowUpButton and bar drill send
 
 
@@ -68,6 +68,7 @@ METADATA: dict[str, dict] = {
             "subtitle": _data("Scope line, e.g. the period and unit."),
             "highlights": _data(f"Array of {{label, value}} facts, bound with {{\"@path\": \"/<id>/highlights\"}}. value is a string. {NUMBERS}"),
             "delta": _data("Optional {label, value, direction} change that Analytics already worked out; direction is UP, DOWN or FLAT. Never computed here."),
+            "trend": _data("Optional array of {label, value} points shown as a small sparkline beside the figure; value an exact decimal string; ordered by time."),
             "actions": _literal("Ids of FollowUpButton components shown inside the card. The platform adds them after validation.", platform_owned=True),
         },
         "examples": [
@@ -133,9 +134,45 @@ METADATA: dict[str, dict] = {
                                               "unit": {"@path": "/trend/unit"}, "categories": {"@path": "/trend/categories"},
                                               "series": {"@path": "/trend/series"}})],
     },
+    "DonutChart": {
+        "description": "A ring that shows how one whole divides into parts (composition or share).",
+        "category": "charts", "tags": ["chart", "donut", "composition", "share"],
+        "properties": {
+            "title": _data("Chart title."),
+            "unit": _data("Unit of the values, e.g. INR million."),
+            "slices": _data(f"Array of {{label, value}} in draw order; the slices are parts of one whole. {NUMBERS}"),
+        },
+        "examples": [_ex("Bound donut chart", {"id": "chart", "component": "DonutChart", "title": {"@path": "/chart/title"},
+                                               "unit": {"@path": "/chart/unit"}, "slices": {"@path": "/chart/slices"}})],
+    },
+    "WaterfallChart": {
+        "description": "A bridge from an opening level to a closing level through signed steps (a variance walk).",
+        "category": "charts", "tags": ["chart", "waterfall", "bridge", "variance"],
+        "properties": {
+            "title": _data("Chart title."),
+            "unit": _data("Unit of the values, e.g. INR million."),
+            "steps": _data(f"Array of {{label, value, kind}} in order; kind is TOTAL (a bar from zero: opening or closing) or CHANGE "
+                           f"(a signed step from the running level); value is signed for CHANGE. {NUMBERS}"),
+        },
+        "examples": [_ex("Bound waterfall chart", {"id": "chart", "component": "WaterfallChart", "title": {"@path": "/chart/title"},
+                                                   "unit": {"@path": "/chart/unit"}, "steps": {"@path": "/chart/steps"}})],
+    },
+    "TreemapChart": {
+        "description": "Nested rectangles sized by value, to show composition across many categories and an optional grouping.",
+        "category": "charts", "tags": ["chart", "treemap", "composition", "hierarchy"],
+        "properties": {
+            "title": _data("Chart title."),
+            "unit": _data("Unit of the values, e.g. INR million."),
+            "nodes": _data(f"Array of {{label, value, group?}}; `group` is an optional parent label. {NUMBERS}"),
+        },
+        "examples": [_ex("Bound treemap chart", {"id": "chart", "component": "TreemapChart", "title": {"@path": "/chart/title"},
+                                                 "unit": {"@path": "/chart/unit"}, "nodes": {"@path": "/chart/nodes"}})],
+    },
     "VegaLiteChart": {
         "description": "An analytical chart drawn by Vega-Lite from a closed description: a mark, the encoded fields and the data rows. "
-                       "It is NOT a Vega-Lite document: ARKA builds the specification itself, so there is no URL, transform, expression or script.",
+                       "It is NOT a Vega-Lite document: ARKA builds the specification itself, so there is no URL, transform, expression or script. "
+                       "Marks: `rect` is a heatmap (x and y categories, color quantitative), `point` a scatter (x and y quantitative), "
+                       "`area` a filled trend, and `bar` and `line` as usual.",
         "category": "charts", "tags": ["chart", "vega-lite", "analytical", "heatmap", "scatter", "area"],
         "properties": {
             "title": _data("Chart title."),

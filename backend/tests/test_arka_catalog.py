@@ -14,8 +14,8 @@ from app.catalogs import arka
 
 FIXTURES = Path(__file__).parent / "fixtures" / "arka"
 ARKA = "/api/v1/catalogs/arka"
-ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.4.0"
-COMPONENTS = ["Column", "Text", "Notice", "KpiCard", "FollowUpButton", "DataTable", "BarChart", "LineChart", "VegaLiteChart", "FlourishChart"]
+ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.5.0"
+COMPONENTS = ["Column", "Text", "Notice", "KpiCard", "FollowUpButton", "DataTable", "BarChart", "LineChart", "DonutChart", "WaterfallChart", "TreemapChart", "VegaLiteChart", "FlourishChart"]
 
 
 def message_sets() -> list[tuple[str, str, list]]:
@@ -32,10 +32,10 @@ CONTRACT = json.loads(arka.CONTRACT_PATH.read_text())
 
 
 # ---- the ten components, exactly ------------------------------------------------------------
-def test_all_ten_components_exist_in_the_arka_catalog(hclient):
+def test_all_thirteen_components_exist_in_the_arka_catalog(hclient):
     body = hclient.get(f"{ARKA}/components").json()
-    assert [c["name"] for c in body["components"]] == COMPONENTS and body["total"] == 10
-    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.4.0"}
+    assert [c["name"] for c in body["components"]] == COMPONENTS and body["total"] == 13
+    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.5.0"}
     assert set(hclient.get(ARKA).json()["components"]) == set(COMPONENTS)
 
 
@@ -116,6 +116,9 @@ MINIMAL = {
     "FollowUpButton": {"label": "go", "action": {"event": {"name": "ask_follow_up"}}},
     "DataTable": {"caption": "c", "columns": [], "rows": []},
     "BarChart": {"title": "t", "unit": "u", "bars": []},
+    "DonutChart": {"title": "t", "unit": "u", "slices": []},
+    "WaterfallChart": {"title": "t", "unit": "u", "steps": []},
+    "TreemapChart": {"title": "t", "unit": "u", "nodes": []},
     "LineChart": {"title": "t", "unit": "u", "categories": [], "series": []},
     "VegaLiteChart": {
         "title": "t", "unit": "u", "mark": "bar", "data": [],
@@ -162,7 +165,7 @@ def test_each_required_property_is_enforced(hclient, name):
 
 def test_optional_properties_are_accepted(hclient):
     cases = {
-        "KpiCard": {"delta": {"@path": "/kpi/delta"}, "actions": ["followup_1"]},
+        "KpiCard": {"delta": {"@path": "/kpi/delta"}, "trend": {"@path": "/kpi/trend"}, "actions": ["followup_1"]},
         "BarChart": {"orientation": "HORIZONTAL", "drillEvent": "ask_follow_up", "drillHint": "Click a bar."},
         "LineChart": {"target": {"@path": "/trend/target"}},
     }
@@ -303,7 +306,7 @@ def test_every_schema_property_has_a_description_and_every_component_an_example(
         d = hclient.get(f"{ARKA}/components/{name}").json()
         assert set(d["property_meta"]) == set(d["properties"]), name
         assert all(m["description"] for m in d["property_meta"].values()), name
-        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.4.0", name
+        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.5.0", name
         assert d["renderer"]["renderer_id"] == f"arka.analytics.{name}"
 
 

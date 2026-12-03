@@ -13,7 +13,7 @@ from app.catalog.hub import CatalogHub
 from app.main import create_app
 
 GOLDEN = json.loads((Path(__file__).parent / "golden" / "generic_catalog.json").read_text())
-ARKA_ID = "urn:arka:catalog:analytics:1.4.0"
+ARKA_ID = "urn:arka:catalog:analytics:1.5.0"
 DEFAULT_ID = "https://a2ui-catalog-service.local/catalogs/default/v1_0/catalog.json"
 BADGE = {"name": "Badge", "description": "A small label.",
          "schema": {"properties": {"text": {"$ref": "common_types.json#/$defs/DynamicString"}}, "required": ["text"]},
@@ -26,8 +26,8 @@ def test_catalog_list_names_every_catalog_with_its_own_id_and_version(hclient):
     items = {c["slug"]: c for c in hclient.get("/api/v1/catalogs").json()}
     assert set(items) == {"default", "arka"}
     assert items["default"]["catalog_id"] == DEFAULT_ID and items["default"]["version"] == "0.1.0"
-    assert items["arka"]["catalog_id"] == ARKA_ID and items["arka"]["version"] == "1.4.0" and items["arka"]["owner"] == "arka"
-    assert items["arka"]["component_count"] == 10 and items["default"]["component_count"] == 21
+    assert items["arka"]["catalog_id"] == ARKA_ID and items["arka"]["version"] == "1.5.0" and items["arka"]["owner"] == "arka"
+    assert items["arka"]["component_count"] == 13 and items["default"]["component_count"] == 21
     assert items["arka"]["links"]["validate"] == "/api/v1/catalogs/arka/validate"
 
 
@@ -78,7 +78,7 @@ def test_every_operation_names_its_catalog_in_headers(hclient, method, suffix, b
     assert r.status_code == 200
     expected_id = ARKA_ID if slug == "arka" else DEFAULT_ID
     assert (r.headers["x-catalog-slug"], r.headers["x-catalog-id"]) == (slug, expected_id)
-    assert r.headers["x-catalog-version"] == ("1.4.0" if slug == "arka" else "0.1.0")
+    assert r.headers["x-catalog-version"] == ("1.5.0" if slug == "arka" else "0.1.0")
 
 
 @pytest.mark.parametrize(("method", "suffix", "body"), [*ENDPOINTS, ("post", "/components", BADGE), ("delete", "/components/Badge", None)])
@@ -91,7 +91,7 @@ def test_unknown_catalog_is_a_clear_404_on_every_operation(hclient, method, suff
 def test_bodies_name_the_catalog_on_the_explicit_form(hclient):
     listed = hclient.get("/api/v1/catalogs/arka/components").json()["catalog"]
     validated = hclient.post("/api/v1/catalogs/arka/validate", json={"component": {"id": "t", "component": "Text", "text": "x"}}).json()["catalog"]
-    assert listed == validated == {"slug": "arka", "catalog_id": ARKA_ID, "version": "1.4.0"}
+    assert listed == validated == {"slug": "arka", "catalog_id": ARKA_ID, "version": "1.5.0"}
 
 
 # ---- legacy paths are the default catalog, unchanged ---------------------------------------------

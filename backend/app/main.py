@@ -20,7 +20,7 @@ REST API for **A2UI v1.0** component catalogs: the generated catalog JSON/schema
 validation, for several independent catalogs served side by side.
 
 * **Catalogs.** `GET /api/v1/catalogs` lists them. `default` is the generic catalog (official Basic Catalog components plus
-  custom ones); `arka` is the ARKA analytics catalog (`urn:arka:catalog:analytics:1.4.0`, ten components). Each has its own id, version,
+  custom ones); `arka` is the ARKA analytics catalog (`urn:arka:catalog:analytics:1.5.0`, thirteen components). Each has its own id, version,
   components and custom-component store, so one component name can mean different things in different catalogs.
 * **Selecting a catalog.** Every operation is `/api/v1/catalogs/{catalog}/...`. The original `/api/v1/catalog/...` paths remain
   and always address `default`. Responses carry `X-Catalog-Slug`, `X-Catalog-Id` and `X-Catalog-Version` headers.

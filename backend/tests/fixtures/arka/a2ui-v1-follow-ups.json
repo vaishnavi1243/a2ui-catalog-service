@@ -5,7 +5,7 @@
       "version": "1.0",
       "createSurface": {
         "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
-        "catalogId": "urn:arka:catalog:analytics:1.4.0",
+        "catalogId": "urn:arka:catalog:analytics:1.5.0",
         "sendDataModel": false,
         "components": [
           {
@@ -197,7 +197,7 @@
       "version": "1.0",
       "createSurface": {
         "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
-        "catalogId": "urn:arka:catalog:analytics:1.4.0",
+        "catalogId": "urn:arka:catalog:analytics:1.5.0",
         "sendDataModel": false,
         "components": [
           {
@@ -433,7 +433,7 @@
       "version": "1.0",
       "createSurface": {
         "surfaceId": "answer-e1a5922a-7da9-5e84-90b5-2b81674b80cf",
-        "catalogId": "urn:arka:catalog:analytics:1.4.0",
+        "catalogId": "urn:arka:catalog:analytics:1.5.0",
         "sendDataModel": false,
         "components": [
           {

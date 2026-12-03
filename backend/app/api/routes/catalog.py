@@ -83,7 +83,7 @@ _VALIDATE_EXAMPLES = {
         "summary": "An ARKA surface with `@path` bindings (use with catalog `arka`)",
         "description": "Send to `POST /api/v1/catalogs/arka/validate`. Against `default` it is refused: that catalog's KpiCard is different.",
         "value": {"payload": [{"version": "1.0", "createSurface": {
-            "surfaceId": "answer-1", "catalogId": "urn:arka:catalog:analytics:1.4.0", "sendDataModel": False,
+            "surfaceId": "answer-1", "catalogId": "urn:arka:catalog:analytics:1.5.0", "sendDataModel": False,
             "components": [
                 {"id": "root", "component": "Column", "children": ["kpi", "table"]},
                 {"id": "kpi", "component": "KpiCard", "title": {"@path": "/kpi/title"}, "subtitle": {"@path": "/kpi/subtitle"},

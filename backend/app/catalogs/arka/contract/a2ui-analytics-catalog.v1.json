@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:arka:catalog:analytics:1.4.0",
+  "$id": "urn:arka:catalog:analytics:1.5.0",
   "protocolVersion": "1.0",
   "title": "ARKA Analytics Catalog",
   "description": "The ARKA analytics components for A2UI v1.0, served exactly as ARKA's catalogue contract defines them.",
-  "catalogId": "urn:arka:catalog:analytics:1.4.0",
+  "catalogId": "urn:arka:catalog:analytics:1.5.0",
   "components": {
     "Column": {
       "type": "object",
@@ -84,6 +84,10 @@
           "description": "A value that can be a literal, a path, or a function call returning any type."
         },
         "delta": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "trend": {
           "$ref": "common_types.json#/$defs/DynamicValue",
           "description": "A value that can be a literal, a path, or a function call returning any type."
         },
@@ -233,6 +237,87 @@
         "unit",
         "categories",
         "series"
+      ],
+      "unevaluatedProperties": false
+    },
+    "DonutChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "DonutChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "slices": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "slices"
+      ],
+      "unevaluatedProperties": false
+    },
+    "WaterfallChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "WaterfallChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "steps": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "steps"
+      ],
+      "unevaluatedProperties": false
+    },
+    "TreemapChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "TreemapChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "nodes": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "nodes"
       ],
       "unevaluatedProperties": false
     },
@@ -433,6 +518,15 @@
         },
         {
           "$ref": "#/components/LineChart"
+        },
+        {
+          "$ref": "#/components/DonutChart"
+        },
+        {
+          "$ref": "#/components/WaterfallChart"
+        },
+        {
+          "$ref": "#/components/TreemapChart"
         },
         {
           "$ref": "#/components/VegaLiteChart"
