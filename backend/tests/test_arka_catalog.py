@@ -14,7 +14,7 @@ from app.catalogs import arka
 
 FIXTURES = Path(__file__).parent / "fixtures" / "arka"
 ARKA = "/api/v1/catalogs/arka"
-ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.3.0"
+ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.4.0"
 COMPONENTS = ["Column", "Text", "Notice", "KpiCard", "FollowUpButton", "DataTable", "BarChart", "LineChart", "VegaLiteChart", "FlourishChart"]
 
 
@@ -35,7 +35,7 @@ CONTRACT = json.loads(arka.CONTRACT_PATH.read_text())
 def test_all_ten_components_exist_in_the_arka_catalog(hclient):
     body = hclient.get(f"{ARKA}/components").json()
     assert [c["name"] for c in body["components"]] == COMPONENTS and body["total"] == 10
-    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.3.0"}
+    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.4.0"}
     assert set(hclient.get(ARKA).json()["components"]) == set(COMPONENTS)
 
 
@@ -282,7 +282,8 @@ def test_platform_ownership_is_recorded(hclient):
     assert detail["FollowUpButton"]["platform_owned"] is True
     assert all(detail[n]["platform_owned"] is False for n in COMPONENTS if n != "FollowUpButton")
     flagged = {(n, p) for n, d in detail.items() for p, m in d["property_meta"].items() if m["platform_owned"]}
-    assert flagged == {("KpiCard", "actions"), ("BarChart", "drillEvent"), ("BarChart", "drillHint")}
+    assert flagged == {("KpiCard", "actions"), ("BarChart", "drillEvent"), ("BarChart", "drillHint"),
+                       ("LineChart", "drillEvent"), ("LineChart", "drillHint")}
     assert all(d["owner"] == "arka" for d in detail.values())
 
 
@@ -302,7 +303,7 @@ def test_every_schema_property_has_a_description_and_every_component_an_example(
         d = hclient.get(f"{ARKA}/components/{name}").json()
         assert set(d["property_meta"]) == set(d["properties"]), name
         assert all(m["description"] for m in d["property_meta"].values()), name
-        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.3.0", name
+        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.4.0", name
         assert d["renderer"]["renderer_id"] == f"arka.analytics.{name}"
 
 

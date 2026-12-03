@@ -13,8 +13,8 @@ import pytest
 from app.catalog.hashing import MAX_SAFE_INTEGER, CanonicalizationError, canonical_json, sha256_of
 
 GOLDEN = Path(__file__).parent / "golden"
-ARKA_LOCK_HASH = "39577a0acfbfe4dcd6573460df76a8d4b470ad80f6193d2943ede819e4da8bc8"
-ARKA_ROOT = Path("/Users/vaishnavi/development/arka")
+ARKA_LOCK_HASH = "b0a0dd556af87aa6c0113fe0c38b347e61ecb35af485b29bae606d7ea898ebe9"
+ARKA_ROOT = Path(os.environ.get("ARKA_ROOT", "/Users/vaishnavi/development/arka-worktrees/stack"))
 ARKA_CATALOGUE_TS = ARKA_ROOT / "packages/typescript/a2ui-catalog/src/catalogue.ts"
 ARKA_LOCK = ARKA_ROOT / "contracts/registry/a2ui-analytics-catalog.lock.json"
 HARNESS = Path(__file__).parent / "support" / "ts_catalogue_check.mjs"
@@ -32,8 +32,8 @@ def test_arka_document_hash_is_the_one_in_arkas_lock(hclient):
 
 
 def test_arka_document_is_byte_identical_to_the_baseline_service(hclient):
-    """tests/golden/arka_catalog_1_3_0.json is the body the unmodified (pre-SPR 1) service served."""
-    assert hclient.get("/api/v1/catalogs/arka").content == (GOLDEN / "arka_catalog_1_3_0.json").read_bytes()
+    """tests/golden/arka_catalog_1_4_0.json is the body the unmodified (pre-SPR 1) service served."""
+    assert hclient.get("/api/v1/catalogs/arka").content == (GOLDEN / "arka_catalog_1_4_0.json").read_bytes()
 
 
 def test_default_document_is_byte_identical_to_the_baseline_service(hclient):
@@ -115,7 +115,7 @@ CORPUS = {
     "nested order A": '{"b":{"z":1,"a":[{"y":1,"x":2}]},"a":null,"c":{"k2":{"b":1,"a":2},"k1":[]}}',
     "nested order B": '{"c":{"k1":[],"k2":{"a":2,"b":1}},"a":null,"b":{"a":[{"x":2,"y":1}],"z":1}}',
     "astral keys": '{"\\ud83d\\ude00":1,"\\uff5e":2,"a":3,"\\ue000":4,"\\ud835\\udd38":5,"\\uffff":6}',
-    "arka live document": (GOLDEN / "arka_catalog_1_3_0.json").read_text(encoding="utf-8"),
+    "arka live document": (GOLDEN / "arka_catalog_1_4_0.json").read_text(encoding="utf-8"),
     "default live document": (GOLDEN / "default_catalog_served.json").read_text(encoding="utf-8"),
 }
 
@@ -162,9 +162,9 @@ def test_arkas_verify_against_pin_accepts_the_new_services_output(hclient):
     result = run_node({"mode": "verify", "document": served, "pin": pin, "expected": lock["components"]})
     assert result["ok"] is True and result["result"]["sha256"] == ARKA_LOCK_HASH
 
-    # and the published 1.3.0 snapshot of the live document is the very same document
+    # and the published 1.4.0 snapshot of the live document is the very same document
     published = hclient.post("/api/v1/catalogs/arka/versions", json={}).json()
-    assert published["version"] == "1.3.0" and published["sha256"] == ARKA_LOCK_HASH
+    assert published["version"] == "1.4.0" and published["sha256"] == ARKA_LOCK_HASH
     again = run_node({"mode": "verify", "document": published["document"], "pin": pin, "expected": lock["components"]})
     assert again["ok"] is True
 

@@ -52,8 +52,8 @@ def test_version_publish_without_version_takes_the_target_from_the_response(tmp_
     client, settings, _ = make_client(tmp_path)
     client.post("/api/v1/catalogs/arka/versions")
     final = finals(settings, action="version.publish")[0]
-    assert final["catalog"] == "arka" and final["target"]["version"] == "1.3.0"
-    assert final["content_sha256"] == "39577a0acfbfe4dcd6573460df76a8d4b470ad80f6193d2943ede819e4da8bc8"
+    assert final["catalog"] == "arka" and final["target"]["version"] == "1.4.0"
+    assert final["content_sha256"] == "b0a0dd556af87aa6c0113fe0c38b347e61ecb35af485b29bae606d7ea898ebe9"
     assert final["actor"] == {"name": "anonymous", "role": "anonymous"}  # auth disabled
 
 
@@ -131,7 +131,7 @@ def test_audit_endpoint_needs_admin_and_filters(tmp_path):
     assert {r["outcome"] for r in q(outcome="pending")} == {"pending"}
     assert {r["action"] for r in q(action="draft.create")} == {"draft.create"}
     assert len(q(since="2000-01-01T00:00:00Z")) == len(audit_records(settings)) and q(since="2999-01-01T00:00:00Z") == []
-    assert q(catalog="arka", outcome="success")[0]["target"]["version"] == "1.3.0"
+    assert q(catalog="arka", outcome="success")[0]["target"]["version"] == "1.4.0"
     assert client.get("/api/v1/audit", params={"since": "yesterday"}, headers=admin).status_code == 422
     assert client.get("/api/v1/audit", params={"outcome": "weird"}, headers=admin).status_code == 422
     assert client.get("/api/v1/audit", params={"limit": 0}, headers=admin).status_code == 422

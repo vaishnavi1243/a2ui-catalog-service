@@ -53,9 +53,9 @@ def test_auth_etag_and_request_id_over_real_http(secured):
     r = httpx.post(f"{secured}/api/v1/catalogs/arka/versions", json={}, headers={"Authorization": f"Bearer {KEYS['publisher']}", "X-Request-ID": "live-req-0001"})
     assert r.status_code == 201 and r.headers["x-request-id"] == "live-req-0001"
     sha = r.json()["sha256"]
-    got = httpx.get(f"{secured}/api/v1/catalogs/arka/versions/1.3.0/schema")
+    got = httpx.get(f"{secured}/api/v1/catalogs/arka/versions/1.4.0/schema")
     assert got.status_code == 200 and got.headers["etag"] == f'"{sha}"' and got.headers["cache-control"].endswith("immutable")
-    again = httpx.get(f"{secured}/api/v1/catalogs/arka/versions/1.3.0/schema", headers={"If-None-Match": f'"{sha}"'})
+    again = httpx.get(f"{secured}/api/v1/catalogs/arka/versions/1.4.0/schema", headers={"If-None-Match": f'"{sha}"'})
     assert again.status_code == 304 and again.content == b""
     assert httpx.get(f"{secured}/ready").status_code == 200
     assert httpx.get(f"{secured}/metrics").status_code == 401

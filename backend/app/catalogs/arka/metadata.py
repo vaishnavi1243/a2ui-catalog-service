@@ -17,7 +17,7 @@ from app.catalog.models import ComponentExample, PropertyMeta
 
 OWNER = "arka"
 # Every component carries the version of the catalogue release its contract was taken from.
-COMPONENT_VERSION = "1.3.0"
+COMPONENT_VERSION = "1.4.0"
 ARKA_FOLLOW_UP_EVENT = "ask_follow_up"  # the A2UI action event ARKA's FollowUpButton and bar drill send
 
 
@@ -125,6 +125,9 @@ METADATA: dict[str, dict] = {
             "categories": _data("Array of period labels (the horizontal axis)."),
             "series": _data(f"Array of {{name, points}}; points are strings, one per category. {NUMBERS}"),
             "target": _data("Optional {label, value} reference line; value is an exact decimal string."),
+            "drills": _data("Optional array with one entry per category: the id sent when that point is clicked, or null for a point that opens nothing. Same length as `categories`."),
+            "drillEvent": _literal("Name of the A2UI event sent when a point with a drill id is clicked. Added by the platform.", platform_owned=True),
+            "drillHint": _literal("One line telling the reader the points can be clicked. Added by the platform.", platform_owned=True),
         },
         "examples": [_ex("Bound line chart", {"id": "trend", "component": "LineChart", "title": {"@path": "/trend/title"},
                                               "unit": {"@path": "/trend/unit"}, "categories": {"@path": "/trend/categories"},
@@ -172,5 +175,5 @@ ARKA analytics catalog (A2UI v1.0). This catalog has no functions and no officia
 1. Use only the components listed below, with exactly the listed properties. Any other property is rejected.
 2. Component data (texts, tables, series) lives in the surface's data model. Bind a property with {"@path": "/<componentId>/<property>"}; do not inline figures.
 3. Financial and analytical figures are exact decimal STRINGS from the owning analytics operation. Never write them as numbers, never round them and never compute them.
-4. Platform-owned components and properties (FollowUpButton, KpiCard.actions, BarChart.drillEvent, BarChart.drillHint) are added by the platform after validation. Do not create or set them.
+4. Platform-owned components and properties (FollowUpButton, KpiCard.actions, BarChart.drillEvent, BarChart.drillHint, LineChart.drillEvent, LineChart.drillHint) are added by the platform after validation. Do not create or set them.
 5. A surface has one root Column with id `root`; every other component is reachable from it."""
