@@ -14,9 +14,10 @@ from app.catalog.hashing import MAX_SAFE_INTEGER, CanonicalizationError, canonic
 
 GOLDEN = Path(__file__).parent / "golden"
 ARKA_LOCK_HASH = "e2ee8e1dd1dd380c46c17f4e4b63dd12ce3816fc8c0dcd5fa12256f844da5e84"
-ARKA_ROOT = Path(os.environ.get("ARKA_ROOT", "/Users/vaishnavi/development/arka-worktrees/stack"))
-ARKA_CATALOGUE_TS = ARKA_ROOT / "packages/typescript/a2ui-catalog/src/catalogue.ts"
-ARKA_LOCK = ARKA_ROOT / "contracts/registry/a2ui-analytics-catalog.lock.json"
+# The ARKA checkout is read-only input and is named by ARKA_ROOT; without it the ARKA-side checks are skipped.
+ARKA_ROOT = Path(os.environ["ARKA_ROOT"]) if os.environ.get("ARKA_ROOT") else None
+ARKA_CATALOGUE_TS = ARKA_ROOT / "packages/typescript/a2ui-catalog/src/catalogue.ts" if ARKA_ROOT else None
+ARKA_LOCK = ARKA_ROOT / "contracts/registry/a2ui-analytics-catalog.lock.json" if ARKA_ROOT else None
 HARNESS = Path(__file__).parent / "support" / "ts_catalogue_check.mjs"
 
 
@@ -120,8 +121,11 @@ CORPUS = {
 }
 
 needs_arka_ts = pytest.mark.skipif(
-    shutil.which("node") is None or not ARKA_CATALOGUE_TS.exists() or not ARKA_LOCK.exists(),
-    reason="Node or the ARKA checkout (read-only) is not available",
+    shutil.which("node") is None
+    or ARKA_ROOT is None
+    or not ARKA_CATALOGUE_TS.exists()
+    or not ARKA_LOCK.exists(),
+    reason="Node, or ARKA_ROOT naming a read-only ARKA checkout, is not available",
 )
 
 
