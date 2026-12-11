@@ -13,7 +13,7 @@ from app.catalog.hashing import sha256_of
 from app.catalog.store import StoreCorruptedError, StoreError
 from tests.spr2_support import KEYS, P, bearer, card, make_client
 
-ARKA_HASH = "b7328bbac9c312a19b524427f98160b0ecd19614e2ac67d7c2c232ed17dec143"
+ARKA_HASH = "e2ee8e1dd1dd380c46c17f4e4b63dd12ce3816fc8c0dcd5fa12256f844da5e84"
 IMMUTABLE = "public, max-age=31536000, immutable"
 
 
@@ -38,7 +38,7 @@ def test_etag_equals_x_catalog_sha256_for_every_live_catalogue(tmp_path, url):
 def test_version_resources_carry_the_snapshot_sha256_and_are_immutable(tmp_path):
     client, *_ = make_client(tmp_path)
     sha = client.post("/api/v1/catalogs/arka/versions", json={}).json()["sha256"]
-    base = "/api/v1/catalogs/arka/versions/1.5.0"
+    base = "/api/v1/catalogs/arka/versions/1.9.0"
     for suffix in ("", "/components", "/components/KpiCard", "/schema", "/instructions"):
         r = client.get(base + suffix)
         assert r.status_code == 200 and r.headers["etag"] == f'"{sha}"' and r.headers["x-catalog-sha256"] == sha, suffix
@@ -119,7 +119,7 @@ def test_vary_and_visibility_follow_the_auth_mode(tmp_path):
 def test_etag_does_not_change_bodies(tmp_path):
     """The same documents with and without the operational layer's headers: bodies identical to the goldens."""
     client, *_ = make_client(tmp_path, "all")
-    golden = json.loads((os.path.dirname(__file__) + "/golden/arka_catalog_1_5_0.json") and open(os.path.dirname(__file__) + "/golden/arka_catalog_1_5_0.json").read())
+    golden = json.loads((os.path.dirname(__file__) + "/golden/arka_catalog_1_9_0.json") and open(os.path.dirname(__file__) + "/golden/arka_catalog_1_9_0.json").read())
     r = client.get("/api/v1/catalogs/arka", headers=bearer("reader"))
     assert r.json() == golden and sha256_of(r.json()) == ARKA_HASH and r.headers["x-catalog-sha256"] == ARKA_HASH
 

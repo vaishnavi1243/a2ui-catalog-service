@@ -1,6 +1,6 @@
-"""The ARKA analytics catalog: `urn:arka:catalog:analytics:1.5.0`.
+"""The ARKA analytics catalog: `urn:arka:catalog:analytics:1.9.0`.
 
-The thirteen component schemas are ARKA's contract, copied UNMODIFIED into `contract/` (never retyped or redesigned
+The 29 component schemas are ARKA's contract, copied UNMODIFIED into `contract/` (never retyped or redesigned
 here). This module only wraps each schema in a `ComponentDefinition` with application metadata from `metadata.py`.
 To take a new contract release, replace the JSON file and the version constants below; the tests compare the served
 catalog with the file.

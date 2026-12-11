@@ -14,8 +14,8 @@ from app.catalogs import arka
 
 FIXTURES = Path(__file__).parent / "fixtures" / "arka"
 ARKA = "/api/v1/catalogs/arka"
-ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.5.0"
-COMPONENTS = ["Column", "Text", "Notice", "KpiCard", "FollowUpButton", "DataTable", "BarChart", "LineChart", "DonutChart", "WaterfallChart", "TreemapChart", "VegaLiteChart", "FlourishChart"]
+ARKA_CATALOG_ID = "urn:arka:catalog:analytics:1.9.0"
+COMPONENTS = ["Column", "Text", "Notice", "KpiCard", "FollowUpButton", "DataTable", "BarChart", "LineChart", "DonutChart", "WaterfallChart", "TreemapChart", "ScatterChart", "HeatmapChart", "StackedBarChart", "GaugeChart", "VegaLiteChart", "FlourishChart", "StoryDeck", "StoryStep", "BulletChart", "RadarChart", "PictogramChart", "BubbleChart", "SankeyChart", "BumpChart", "SunburstChart", "BarRaceChart", "YouDrawItChart", "PackedBubbleChart"]
 
 
 def message_sets() -> list[tuple[str, str, list]]:
@@ -32,10 +32,10 @@ CONTRACT = json.loads(arka.CONTRACT_PATH.read_text())
 
 
 # ---- the ten components, exactly ------------------------------------------------------------
-def test_all_thirteen_components_exist_in_the_arka_catalog(hclient):
+def test_all_29_components_exist_in_the_arka_catalog(hclient):
     body = hclient.get(f"{ARKA}/components").json()
-    assert [c["name"] for c in body["components"]] == COMPONENTS and body["total"] == 13
-    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.5.0"}
+    assert [c["name"] for c in body["components"]] == COMPONENTS and body["total"] == 29
+    assert body["catalog"] == {"slug": "arka", "catalog_id": ARKA_CATALOG_ID, "version": "1.9.0"}
     assert set(hclient.get(ARKA).json()["components"]) == set(COMPONENTS)
 
 
@@ -119,6 +119,22 @@ MINIMAL = {
     "DonutChart": {"title": "t", "unit": "u", "slices": []},
     "WaterfallChart": {"title": "t", "unit": "u", "steps": []},
     "TreemapChart": {"title": "t", "unit": "u", "nodes": []},
+    "ScatterChart": {"title": "t", "unit": "u", "points": []},
+    "HeatmapChart": {"title": "t", "unit": "u", "cells": []},
+    "StackedBarChart": {"title": "t", "unit": "u", "categories": [], "series": []},
+    "GaugeChart": {"title": "t", "unit": "u", "value": "1", "max": "2"},
+    "StoryDeck": {"title": "t", "steps": ["a"]},
+    "StoryStep": {"headline": "h", "caption": "c", "children": ["a"]},
+    "BulletChart": {"title": "t", "unit": "u", "rows": []},
+    "RadarChart": {"title": "t", "unit": "u", "axes": [], "profiles": []},
+    "PictogramChart": {"title": "t", "unit": "u", "perIcon": "100", "rows": []},
+    "BubbleChart": {"title": "t", "unit": "u", "xLabel": "x", "yLabel": "y", "sizeLabel": "s", "points": []},
+    "SankeyChart": {"title": "t", "unit": "u", "nodes": [], "links": []},
+    "BumpChart": {"title": "t", "categories": [], "series": []},
+    "SunburstChart": {"title": "t", "unit": "u", "nodes": []},
+    "BarRaceChart": {"title": "t", "unit": "u", "frames": []},
+    "PackedBubbleChart": {"title": "t", "unit": "u", "layout": "packed", "sizeLabel": "s", "groupLabel": "g", "valueLabel": "v", "points": []},
+    "YouDrawItChart": {"title": "t", "unit": "u", "seriesName": "n", "categories": [], "points": [], "revealFrom": 1},
     "LineChart": {"title": "t", "unit": "u", "categories": [], "series": []},
     "VegaLiteChart": {
         "title": "t", "unit": "u", "mark": "bar", "data": [],
@@ -168,6 +184,11 @@ def test_optional_properties_are_accepted(hclient):
         "KpiCard": {"delta": {"@path": "/kpi/delta"}, "trend": {"@path": "/kpi/trend"}, "actions": ["followup_1"]},
         "BarChart": {"orientation": "HORIZONTAL", "drillEvent": "ask_follow_up", "drillHint": "Click a bar."},
         "LineChart": {"target": {"@path": "/trend/target"}},
+        "ScatterChart": {"xLabel": "Revenue", "yLabel": "Margin"},
+        "StackedBarChart": {"orientation": "HORIZONTAL"},
+        "GaugeChart": {"min": "0", "target": {"@path": "/g/target"}},
+        "StoryDeck": {"mode": "SCROLL"},
+        "StoryStep": {"notes": {"@path": "/s/notes"}},
     }
     for name, extra in cases.items():
         comp = {"id": "x", "component": name, **MINIMAL[name], **extra}
@@ -235,9 +256,12 @@ def _figures(model: dict):
         for bar in block.get("bars", []):
             yield bar["value"]
         for row in block.get("rows", []):
-            yield from row.values()
+            for key, value in row.items():
+                if key == "icons":  # a whole number of icons (PictogramChart), not a figure
+                    continue
+                yield from (value if isinstance(value, list) else [value])  # BulletChart `ranges` is a list of figures
         for series in block.get("series", []):
-            yield from series["points"]
+            yield from series.get("points", [])  # BumpChart series carry whole-number ranks instead
         for fact in block.get("highlights", []):
             yield fact["value"]
         for key in ("delta", "target"):
@@ -306,7 +330,7 @@ def test_every_schema_property_has_a_description_and_every_component_an_example(
         d = hclient.get(f"{ARKA}/components/{name}").json()
         assert set(d["property_meta"]) == set(d["properties"]), name
         assert all(m["description"] for m in d["property_meta"].values()), name
-        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.5.0", name
+        assert d["examples"] and d["category"] and d["tags"] and d["version"] == "1.9.0", name
         assert d["renderer"]["renderer_id"] == f"arka.analytics.{name}"
 
 
@@ -379,3 +403,177 @@ def test_flourish_chart_takes_only_a_numeric_id_and_a_known_template(hclient, pr
 def test_the_engine_components_accept_a_bound_title_and_data(hclient):
     bound = {**VEGA_OK, "title": {"@path": "/x/title"}, "data": {"@path": "/x/data"}}
     assert _validate(hclient, "VegaLiteChart", bound)["valid"] is True
+
+
+# ---- 1.7.0: StoryDeck and StoryStep ------------------------------------------------------------------
+STORY = json.loads((FIXTURES / "a2ui-v1-story-1-7.json").read_text())["story"]
+
+
+def _story_with(edit) -> list:
+    messages = copy.deepcopy(STORY)
+    edit({c["id"]: c for c in messages[0]["createSurface"]["components"]})
+    return messages
+
+
+def _story_codes(hclient, messages) -> set:
+    result = hclient.post(f"{ARKA}/validate", json={"payload": messages}).json()
+    return {e["code"] for e in result["errors"]} if not result["valid"] else set()
+
+
+def test_a_story_deck_of_steps_with_charts_validates(hclient):
+    result = hclient.post(f"{ARKA}/validate", json={"payload": STORY}).json()
+    assert result["valid"] is True and result["errors"] == [] and result["checked_components"] == 8
+
+
+def test_story_components_are_closed_and_additions_only(hclient):
+    for name, required in (("StoryDeck", {"component", "title", "steps"}), ("StoryStep", {"component", "headline", "caption", "children"})):
+        schema = hclient.get(f"{ARKA}/components/{name}").json()["schema"]
+        assert schema["unevaluatedProperties"] is False and set(schema["required"]) == required
+    assert hclient.get(f"{ARKA}/components/StoryDeck").json()["schema"]["properties"]["mode"]["enum"] == ["CLICK", "SCROLL"]
+
+
+def test_story_instructions_state_the_rules(hclient):
+    text = hclient.get(f"{ARKA}/instructions").text
+    for phrase in ("ordered sequence of insights", "owning analytics operation", "causal claim", "StoryStep may not contain another StoryDeck"):
+        assert phrase in text, phrase
+
+
+def test_a_story_deck_refuses_an_unknown_property(hclient):
+    assert _story_codes(hclient, _story_with(lambda c: c["deck"].update(color="red")))
+
+
+def test_a_story_deck_refuses_a_bad_mode(hclient):
+    assert _story_codes(hclient, _story_with(lambda c: c["deck"].update(mode="AUTO")))
+
+
+def test_a_story_step_without_children_is_refused(hclient):
+    assert _story_codes(hclient, _story_with(lambda c: c["step1"].pop("children")))
+
+
+def test_a_story_deck_with_a_dangling_step_is_refused(hclient):
+    assert "dangling_reference" in _story_codes(hclient, _story_with(lambda c: c["deck"].update(steps=["step1", "missing"])))
+
+
+# ---- 1.8.0: nine chart components ----------------------------------------------------------------------
+NEW_CHARTS = {
+    "BulletChart": {"component", "title", "unit", "rows"},
+    "RadarChart": {"component", "title", "unit", "axes", "profiles"},
+    "PictogramChart": {"component", "title", "unit", "perIcon", "rows"},
+    "BubbleChart": {"component", "title", "unit", "xLabel", "yLabel", "sizeLabel", "points"},
+    "SankeyChart": {"component", "title", "unit", "nodes", "links"},
+    "BumpChart": {"component", "title", "categories", "series"},
+    "SunburstChart": {"component", "title", "unit", "nodes"},
+    "BarRaceChart": {"component", "title", "unit", "frames"},
+    "YouDrawItChart": {"component", "title", "unit", "seriesName", "categories", "points", "revealFrom"},
+}
+CHARTS_18 = json.loads((FIXTURES / "a2ui-v1-charts-1-8.json").read_text())["charts"]
+
+
+def test_the_nine_new_charts_are_closed_additions_with_the_listed_required_properties(hclient):
+    for name, required in NEW_CHARTS.items():
+        schema = hclient.get(f"{ARKA}/components/{name}").json()["schema"]
+        assert schema["unevaluatedProperties"] is False and set(schema["required"]) == required, name
+    assert "unit" not in CONTRACT["components"]["BumpChart"]["properties"]
+    reveal = CONTRACT["components"]["YouDrawItChart"]["properties"]["revealFrom"]
+    assert reveal == {"type": "integer", "minimum": 1}
+
+
+def test_the_charts_surface_with_one_of_each_new_component_validates(hclient):
+    result = hclient.post(f"{ARKA}/validate", json={"payload": CHARTS_18}).json()
+    assert result["valid"] is True and result["errors"] == [] and result["checked_components"] == 10
+    used = {c["component"] for c in CHARTS_18[0]["createSurface"]["components"]}
+    assert used == set(NEW_CHARTS) | {"Column"}
+
+
+def test_the_new_charts_bind_data_with_a_path_and_revealfrom_is_literal(hclient):
+    for name in NEW_CHARTS:
+        meta = hclient.get(f"{ARKA}/components/{name}").json()["property_meta"]
+        for prop, m in meta.items():
+            assert m["binding"] == ("literal" if (name, prop) == ("YouDrawItChart", "revealFrom") else "data"), (name, prop)
+
+
+def test_chart_instructions_state_the_new_rule(hclient):
+    text = hclient.get(f"{ARKA}/instructions").text
+    for phrase in ("BumpChart or BarRaceChart", "SankeyChart", "causal claim", "invited to estimate"):
+        assert phrase in text, phrase
+
+
+BAD_NEW_CHART_PROPS = [
+    (name, props, why)
+    for name in NEW_CHARTS
+    for props, why in (
+        ({"color": "red"}, "unknown property"),
+        ({"__drop__": sorted(NEW_CHARTS[name] - {"component"})[0]}, "missing required"),
+    )
+] + [
+    ("YouDrawItChart", {"revealFrom": 0}, "below the minimum"),
+    ("YouDrawItChart", {"revealFrom": "3"}, "a string, not an integer"),
+    ("YouDrawItChart", {"revealFrom": 1.5}, "not a whole number"),
+    ("YouDrawItChart", {"revealFrom": {"@path": "/g/revealFrom"}}, "bound, not literal"),
+    ("BumpChart", {"unit": "u"}, "BumpChart has no unit"),
+    ("BulletChart", {"title": 5}, "title must be a string"),
+    ("BubbleChart", {"sizeLabel": 5}, "sizeLabel must be a string"),
+    ("PictogramChart", {"perIcon": ["100"]}, "perIcon must be a string"),
+    ("YouDrawItChart", {"seriesName": {"x": 1}}, "seriesName must be a string"),
+]
+
+
+@pytest.mark.parametrize(("name", "change", "why"), BAD_NEW_CHART_PROPS, ids=[f"{n}-{w}" for n, _, w in BAD_NEW_CHART_PROPS])
+def test_a_new_chart_refuses_a_bad_property(hclient, name, change, why):
+    props = {**MINIMAL[name]}
+    for key, value in change.items():
+        if key == "__drop__":
+            props.pop(value)
+        else:
+            props[key] = value
+    assert _validate(hclient, name, props)["valid"] is False, why
+
+
+# ---- 1.9.0: PackedBubbleChart ----------------------------------------------------------------------------
+PACKED_REQUIRED = {"component", "title", "unit", "layout", "sizeLabel", "groupLabel", "valueLabel", "points"}
+CHARTS_19 = json.loads((FIXTURES / "a2ui-v1-charts-1-9.json").read_text())["packed"]
+
+
+def test_packed_bubble_chart_is_a_closed_addition_with_the_listed_required_properties(hclient):
+    schema = hclient.get(f"{ARKA}/components/PackedBubbleChart").json()["schema"]
+    assert schema["unevaluatedProperties"] is False and set(schema["required"]) == PACKED_REQUIRED
+    assert CONTRACT["components"]["PackedBubbleChart"]["properties"]["layout"] == {"type": "string", "enum": ["packed", "grouped", "beeswarm"]}
+
+
+def test_the_packed_bubble_surface_validates(hclient):
+    result = hclient.post(f"{ARKA}/validate", json={"payload": CHARTS_19}).json()
+    assert result["valid"] is True and result["errors"] == [] and result["checked_components"] == 2
+    assert {c["component"] for c in CHARTS_19[0]["createSurface"]["components"]} == {"Column", "PackedBubbleChart"}
+
+
+def test_packed_bubble_chart_binds_data_with_a_path_and_layout_is_literal(hclient):
+    detail = hclient.get(f"{ARKA}/components/PackedBubbleChart").json()
+    assert detail["category"] == "charts" and detail["tags"] == ["chart", "bubble", "packed", "story"]
+    for prop, m in detail["property_meta"].items():
+        assert m["binding"] == ("literal" if prop == "layout" else "data"), prop
+    assert "exact decimal" in detail["property_meta"]["points"]["description"]
+
+
+def test_packed_bubble_instructions_mention_the_chart(hclient):
+    text = hclient.get(f"{ARKA}/instructions").text
+    assert "PackedBubbleChart" in text and "causal claim" in text
+
+
+@pytest.mark.parametrize("layout", ["packed", "grouped", "beeswarm"])
+def test_packed_bubble_chart_accepts_each_layout(hclient, layout):
+    assert _validate(hclient, "PackedBubbleChart", {**MINIMAL["PackedBubbleChart"], "layout": layout})["valid"] is True
+
+
+@pytest.mark.parametrize("layout", ["cluster", "PACKED", "", 3, {"@path": "/packed/layout"}])
+def test_packed_bubble_chart_refuses_an_invalid_layout(hclient, layout):
+    assert _validate(hclient, "PackedBubbleChart", {**MINIMAL["PackedBubbleChart"], "layout": layout})["valid"] is False
+
+
+@pytest.mark.parametrize("missing", sorted(PACKED_REQUIRED - {"component"}))
+def test_packed_bubble_chart_refuses_a_missing_property(hclient, missing):
+    props = {k: v for k, v in MINIMAL["PackedBubbleChart"].items() if k != missing}
+    assert _validate(hclient, "PackedBubbleChart", props)["valid"] is False
+
+
+def test_packed_bubble_chart_refuses_an_unknown_property(hclient):
+    assert _validate(hclient, "PackedBubbleChart", {**MINIMAL["PackedBubbleChart"], "color": "red"})["valid"] is False

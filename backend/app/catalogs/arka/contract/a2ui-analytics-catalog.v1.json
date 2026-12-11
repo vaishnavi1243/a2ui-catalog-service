@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:arka:catalog:analytics:1.5.0",
+  "$id": "urn:arka:catalog:analytics:1.9.0",
   "protocolVersion": "1.0",
   "title": "ARKA Analytics Catalog",
   "description": "The ARKA analytics components for A2UI v1.0, served exactly as ARKA's catalogue contract defines them.",
-  "catalogId": "urn:arka:catalog:analytics:1.5.0",
+  "catalogId": "urn:arka:catalog:analytics:1.9.0",
   "components": {
     "Column": {
       "type": "object",
@@ -321,6 +321,147 @@
       ],
       "unevaluatedProperties": false
     },
+    "ScatterChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "ScatterChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "xLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "yLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "points": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "points"
+      ],
+      "unevaluatedProperties": false
+    },
+    "HeatmapChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "HeatmapChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "cells": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "cells"
+      ],
+      "unevaluatedProperties": false
+    },
+    "StackedBarChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "StackedBarChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "categories": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "series": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "VERTICAL",
+            "HORIZONTAL"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "categories",
+        "series"
+      ],
+      "unevaluatedProperties": false
+    },
+    "GaugeChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "GaugeChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "min": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "max": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "target": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "value",
+        "max"
+      ],
+      "unevaluatedProperties": false
+    },
     "VegaLiteChart": {
       "type": "object",
       "properties": {
@@ -487,6 +628,403 @@
         "template"
       ],
       "unevaluatedProperties": false
+    },
+    "StoryDeck": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "StoryDeck"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "steps": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "CLICK",
+            "SCROLL"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "steps"
+      ],
+      "unevaluatedProperties": false
+    },
+    "StoryStep": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "StoryStep"
+        },
+        "headline": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "caption": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        },
+        "notes": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "headline",
+        "caption",
+        "children"
+      ],
+      "unevaluatedProperties": false
+    },
+    "BulletChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "BulletChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "rows": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "rows"
+      ],
+      "unevaluatedProperties": false
+    },
+    "RadarChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "RadarChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "axes": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "profiles": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "axes",
+        "profiles"
+      ],
+      "unevaluatedProperties": false
+    },
+    "PictogramChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "PictogramChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "perIcon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "rows": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "perIcon",
+        "rows"
+      ],
+      "unevaluatedProperties": false
+    },
+    "BubbleChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "BubbleChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "xLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "yLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "sizeLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "points": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "xLabel",
+        "yLabel",
+        "sizeLabel",
+        "points"
+      ],
+      "unevaluatedProperties": false
+    },
+    "SankeyChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "SankeyChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "nodes": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "links": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "nodes",
+        "links"
+      ],
+      "unevaluatedProperties": false
+    },
+    "BumpChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "BumpChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "categories": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "series": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "categories",
+        "series"
+      ],
+      "unevaluatedProperties": false
+    },
+    "SunburstChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "SunburstChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "nodes": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "nodes"
+      ],
+      "unevaluatedProperties": false
+    },
+    "BarRaceChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "BarRaceChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "frames": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "frames"
+      ],
+      "unevaluatedProperties": false
+    },
+    "YouDrawItChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "YouDrawItChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "seriesName": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "categories": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "points": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "revealFrom": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "seriesName",
+        "categories",
+        "points",
+        "revealFrom"
+      ],
+      "unevaluatedProperties": false
+    },
+    "PackedBubbleChart": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "PackedBubbleChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "packed",
+            "grouped",
+            "beeswarm"
+          ]
+        },
+        "sizeLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "groupLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "valueLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Represents a string"
+        },
+        "points": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A value that can be a literal, a path, or a function call returning any type."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "unit",
+        "layout",
+        "sizeLabel",
+        "groupLabel",
+        "valueLabel",
+        "points"
+      ],
+      "unevaluatedProperties": false
     }
   },
   "$defs": {
@@ -529,10 +1067,58 @@
           "$ref": "#/components/TreemapChart"
         },
         {
+          "$ref": "#/components/ScatterChart"
+        },
+        {
+          "$ref": "#/components/HeatmapChart"
+        },
+        {
+          "$ref": "#/components/StackedBarChart"
+        },
+        {
+          "$ref": "#/components/GaugeChart"
+        },
+        {
           "$ref": "#/components/VegaLiteChart"
         },
         {
           "$ref": "#/components/FlourishChart"
+        },
+        {
+          "$ref": "#/components/StoryDeck"
+        },
+        {
+          "$ref": "#/components/StoryStep"
+        },
+        {
+          "$ref": "#/components/BulletChart"
+        },
+        {
+          "$ref": "#/components/RadarChart"
+        },
+        {
+          "$ref": "#/components/PictogramChart"
+        },
+        {
+          "$ref": "#/components/BubbleChart"
+        },
+        {
+          "$ref": "#/components/SankeyChart"
+        },
+        {
+          "$ref": "#/components/BumpChart"
+        },
+        {
+          "$ref": "#/components/SunburstChart"
+        },
+        {
+          "$ref": "#/components/BarRaceChart"
+        },
+        {
+          "$ref": "#/components/YouDrawItChart"
+        },
+        {
+          "$ref": "#/components/PackedBubbleChart"
         }
       ],
       "discriminator": {

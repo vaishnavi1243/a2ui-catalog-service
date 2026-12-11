@@ -1,0 +1,45 @@
+{
+  "$comment": "Message set for the 1.9.0 component (PackedBubbleChart): one surface with one instance, every data property bound with @path except `layout`, which is a literal. Every figure is an exact decimal string; values are illustrative.",
+  "packed": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-packed",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "packed"
+            ]
+          },
+          {
+            "id": "packed",
+            "component": "PackedBubbleChart",
+            "title": {
+              "@path": "/packed/title"
+            },
+            "unit": {
+              "@path": "/packed/unit"
+            },
+            "layout": "grouped",
+            "sizeLabel": {
+              "@path": "/packed/sizeLabel"
+            },
+            "groupLabel": {
+              "@path": "/packed/groupLabel"
+            },
+            "valueLabel": {
+              "@path": "/packed/valueLabel"
+            },
+            "points": {
+              "@path": "/packed/points"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
