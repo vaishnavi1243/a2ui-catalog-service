@@ -72,10 +72,6 @@ class Metrics:
         with self._lock:
             return self._counters.get(name, {}).get(tuple(labels.values()), 0.0)
 
-    def total(self, name: str) -> float:
-        with self._lock:
-            return sum(self._counters.get(name, {}).values())
-
     def render(self, gauges: Iterable[tuple[str, dict[str, str], float]] = ()) -> str:
         lines: list[str] = []
         with self._lock:

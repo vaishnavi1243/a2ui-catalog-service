@@ -1,6 +1,5 @@
 """A2UI v1.0 compatibility: standard entries must be the official definitions, untouched."""
 
-import pytest
 from a2ui.core.basic_catalog import BasicCatalog
 
 OFFICIAL = BasicCatalog("1.0").to_json()

@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 import threading
 
-import pytest
 
 from app.ops.audit import AuditLog, AuditUnavailableError, outcome_of
-from tests.spr2_support import KEYS, NAMES, P, audit_records, bearer, card, make_client
+from tests.spr2_support import NAMES, P, audit_records, bearer, card, make_client
 
 
 def finals(settings, **match):

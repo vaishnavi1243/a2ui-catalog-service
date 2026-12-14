@@ -13,7 +13,7 @@ from app.core.config import Settings
 from app.main import create_app
 from app.security import auth as auth_module
 from app.security.auth import AuthConfigError, KeyRing, Principal, build_keyring, digest_of, extract_key, parse_keys
-from tests.spr2_support import KEY_JSON, KEYS, NAMES, P, ROLES, audit_records, bearer, card, make_client, make_settings
+from tests.spr2_support import KEY_JSON, KEYS, NAMES, P, ROLES, audit_records, bearer, card, make_client
 
 LEVEL = {role: rank for rank, role in enumerate(ROLES)}
 

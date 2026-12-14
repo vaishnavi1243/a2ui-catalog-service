@@ -2,7 +2,6 @@
 
 import copy
 import json
-import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -11,9 +10,7 @@ import pytest
 
 from app.catalog import store as store_module
 from app.catalog.hashing import sha256_of
-from app.catalog.models import STATUS_CARD_EXAMPLE
 from app.catalog.semver import SemVer
-from app.catalog.service import CatalogService
 from app.catalog.store import StoreCorruptedError
 from tests.conftest import ACME_ID, ACME_SLUG, build_hub3, restart3
 

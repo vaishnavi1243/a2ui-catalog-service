@@ -64,14 +64,12 @@ def create_app(settings: Settings | None = None, service: CatalogService | None 
         # Loaded at startup, not import time. A corrupted store raises here and the service refuses to start.
         if hub is None:
             app.state.catalog_hub = CatalogHub.default_set(settings)
-            app.state.catalog_service = app.state.catalog_hub.get(DEFAULT_CATALOG)
         yield
 
     app = FastAPI(title="A2UI Catalog Service", version=settings.catalog_version, description=DESCRIPTION,
                   openapi_tags=TAGS, lifespan=lifespan)
     if hub is not None:
         app.state.catalog_hub = hub
-        app.state.catalog_service = hub.get(hub.default)
     ensure_logging()
     ctx = build_context(settings, lambda: getattr(app.state, "catalog_hub", None))  # raises AuthConfigError: fail closed
     app.state.ops = ctx

@@ -1,7 +1,7 @@
 import pytest
 
 from app.catalog.models import ComponentDefinition, ComponentKind, RendererInfo
-from app.catalog.registry import ComponentRegistry, DuplicateComponentError, UnknownComponentError
+from app.catalog.registry import DuplicateComponentError, UnknownComponentError
 from app.catalog.schema_helpers import component_schema, dynamic_string
 
 STANDARD = {"Text", "Image", "Icon", "Video", "AudioPlayer", "Row", "Column", "List", "Card", "Tabs",
