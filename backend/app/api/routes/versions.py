@@ -23,6 +23,7 @@ from app.api.routes.deps import (
     _404_CATALOG,
     _422,
     _err,
+    check_validate_size,
     selected_service,
 )
 from app.catalog.models import (
@@ -294,7 +295,8 @@ def build_versions_router() -> APIRouter:
         ),
         responses={**_404_CATALOG, **_404_VERSION, **_422},
     )
-    def validate_version(version: str, response: Response, body: ValidateRequest = Body(), svc: CatalogService = Service) -> ValidationResult:
+    def validate_version(version: str, request: Request, response: Response, body: ValidateRequest = Body(), svc: CatalogService = Service) -> ValidationResult:
+        check_validate_size(request, body)
         frozen = _frozen(svc, version)
         _stamp_version(response, frozen.record)
         v = frozen.validator

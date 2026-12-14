@@ -350,7 +350,23 @@ def test_arka_instructions_are_arkas_own(hclient):
 # ---- drift guard (runs only when pointed at ARKA's own file) -------------------------------------
 @pytest.mark.skipif(not os.environ.get("ARKA_CATALOG_PATH"), reason="set ARKA_CATALOG_PATH to ARKA's a2ui-analytics-catalog.v1.json")
 def test_the_vendored_contract_equals_arkas_current_file():
-    assert json.loads(Path(os.environ["ARKA_CATALOG_PATH"]).read_text()) == CONTRACT
+    """ARKA's file is a snapshot of what this service SERVES (see ARKA's catalogue lock), so it also carries the
+    service-generated `x-catalogService` and `instructions`. The vendored input contract must agree with it on everything
+    ARKA owns: the catalogue identity and every component schema."""
+    theirs = json.loads(Path(os.environ["ARKA_CATALOG_PATH"]).read_text())
+    if theirs["catalogId"] != CONTRACT["catalogId"]:
+        pytest.skip(f"ARKA's file pins {theirs['catalogId']}; the vendored contract is {CONTRACT['catalogId']} (older pins are served from published versions)")
+    for key in ("catalogId", "protocolVersion", "$id"):
+        assert theirs.get(key) == CONTRACT.get(key), key
+    assert theirs["components"] == CONTRACT["components"]
+
+
+@pytest.mark.skipif(not os.environ.get("ARKA_CATALOG_PATH"), reason="set ARKA_CATALOG_PATH to ARKA's a2ui-analytics-catalog.v1.json")
+def test_arkas_snapshot_is_exactly_what_the_service_serves(hclient):
+    theirs = json.loads(Path(os.environ["ARKA_CATALOG_PATH"]).read_text())
+    if theirs["catalogId"] != CONTRACT["catalogId"]:
+        pytest.skip(f"ARKA's file pins {theirs['catalogId']}; the live catalogue is {CONTRACT['catalogId']} (older pins are served from published versions)")
+    assert hclient.get(f"{ARKA}").json() == theirs
 
 
 def test_a_contract_without_metadata_cannot_load(monkeypatch):

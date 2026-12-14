@@ -13,15 +13,16 @@ from __future__ import annotations
 from typing import Any
 
 from a2ui.core import get_agent_to_renderer_schema_map, get_common_types_schema_map
-from fastapi import APIRouter, Body, Depends, Path, Query, Request, Response
+from fastapi import APIRouter, Body, Depends, Query, Request, Response
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.api.errors import ApiError, ErrorResponse
+from app.api.errors import ApiError
 from app.api.routes.deps import (  # noqa: F401  (re-exported: other modules import these names from here)
     HEADER_ID,
     HEADER_SHA256,
     HEADER_SLUG,
+    check_validate_size,
     HEADER_VERSION,
     _404_CATALOG,
     _404_COMPONENT,
@@ -37,10 +38,9 @@ from app.api.routes.lifecycle import build_lifecycle_router
 from app.api.routes.versions import build_versions_router
 from app.catalog.definitions import DefinitionError
 from app.catalog.hashing import sha256_of
-from app.catalog.hub import CatalogHub, UnknownCatalogError
+from app.catalog.hub import CatalogHub
 from app.catalog.models import (
     STATUS_CARD_EXAMPLE,
-    CatalogRef,
     ComponentCreate,
     ComponentDetail,
     ComponentKind,
@@ -257,9 +257,11 @@ def build_router(*, scoped: bool) -> APIRouter:
         responses={**_422, **extra_404},
     )
     def validate(
+        request: Request,
         body: ValidateRequest = Body(openapi_examples=_VALIDATE_EXAMPLES),
         svc: CatalogService = Service,
     ) -> ValidationResult:
+        check_validate_size(request, body)
         v = svc.validator
         result = v.validate_component(body.component) if body.component is not None else v.validate_payload(body.payload, partial=body.partial)
         result.catalog = ref_of(svc)

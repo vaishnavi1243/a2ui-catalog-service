@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -54,6 +55,11 @@ def build_context(settings: Settings, get_hub: Callable[[], Any | None]) -> OpsC
         raise AuthConfigError(
             f"CATALOG_AUTH_MODE={settings.auth_mode} needs at least one valid key in CATALOG_AUTH_KEYS or CATALOG_AUTH_KEYS_FILE; "
             "refusing to start rather than run open (set CATALOG_AUTH_MODE=disabled to run without authentication)"
+        )
+    if settings.auth_mode == "disabled":
+        logging.getLogger("a2ui.startup").warning(
+            "authentication is DISABLED (CATALOG_AUTH_MODE=disabled): every route, including writes, /metrics and /api/v1/audit, "
+            "is open to anyone who can reach this service. Set CATALOG_AUTH_MODE=writes or all with CATALOG_AUTH_KEYS_FILE for any shared or production deployment."
         )
     audit_path = settings.audit_file if settings.audit_file is not None else settings.data_dir / "audit.jsonl"
     audit = AuditLog(audit_path)

@@ -27,9 +27,9 @@ Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 cd backend
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements-dev.txt
 .venv/bin/uvicorn app.main:app --port 8000          # restart after code changes (no --reload)
-.venv/bin/python -m pytest -q                       # 350 tests (ARKA_CATALOG_PATH=<ARKA catalogue json> also runs the drift check)
+.venv/bin/python -m pytest -q                       # full suite (ARKA_CATALOG_PATH=<ARKA catalogue json> also runs the drift check)
 ```
 
 * Swagger UI http://127.0.0.1:8000/docs, ReDoc `/redoc`, contract `/openapi.json`, health `/health`.

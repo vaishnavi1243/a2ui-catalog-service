@@ -1,0 +1,43 @@
+# Continuous integration for the catalogue service. Every step is a command that has been run locally (see
+# docs/production-readiness-audit.md); this workflow file itself has NOT been executed on a CI runner.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (runtime and test pins)
+        run: pip install -r requirements-dev.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Dependency vulnerabilities (pinned runtime set)
+        run: pip install pip-audit && pip-audit -r requirements.txt --no-deps
+      - name: Static security scan
+        run: pip install bandit && bandit -q -r app
+
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build --build-arg REVISION=${{ github.sha }} -t a2ui-catalog-service:ci .
+      - name: Image runs as non-root and carries no test tooling
+        run: |
+          docker run --rm --entrypoint sh a2ui-catalog-service:ci -c 'test "$(id -u)" = 10001 && ! pip list 2>/dev/null | grep -i -E "^(pytest|httpx) "'
+      - name: Container starts and reports ready
+        run: |
+          docker run -d --name cs -p 127.0.0.1:8000:8000 a2ui-catalog-service:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/ready && exit 0; sleep 1; done
+          docker logs cs; exit 1

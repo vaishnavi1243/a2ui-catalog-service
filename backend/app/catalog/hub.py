@@ -29,11 +29,16 @@ class CatalogHub:
 
     @classmethod
     def default_set(cls, settings: Settings) -> CatalogHub:
-        """The generic catalog plus the ARKA catalog, each with its own store file under `settings.data_dir`."""
-        return cls({
-            DEFAULT_CATALOG: CatalogService.default(settings),
-            arka.SLUG: CatalogService.for_config(arka.config(), settings.data_dir),
-        })
+        """The catalogs named in `settings.enabled_catalogs` (default: the generic catalog plus the ARKA catalog), each with
+        its own store file under `settings.data_dir`. Naming an unknown catalog is a startup error, never ignored."""
+        slugs = [part.strip() for part in settings.enabled_catalogs.split(",") if part.strip()]
+        unknown = sorted(set(slugs) - {DEFAULT_CATALOG, arka.SLUG})
+        if unknown:
+            raise ValueError(f"CATALOG_ENABLED_CATALOGS names unknown catalogs {unknown}; available: {[DEFAULT_CATALOG, arka.SLUG]}")
+        services = {DEFAULT_CATALOG: CatalogService.default(settings)}
+        if arka.SLUG in slugs:
+            services[arka.SLUG] = CatalogService.for_config(arka.config(), settings.data_dir)
+        return cls(services)
 
     def get(self, slug: str) -> CatalogService:
         try:
