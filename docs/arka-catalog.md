@@ -1,7 +1,7 @@
 # The ARKA catalog
 
-`GET /api/v1/catalogs/arka` serves the ARKA analytics catalog, `urn:arka:catalog:analytics:1.3.0`, version `1.3.0`, ten components. The served document hashes to
-`39577a0acfbfe4dcd6573460df76a8d4b470ad80f6193d2943ede819e4da8bc8`, the value in ARKA's catalogue lock (see [versioning.md](versioning.md)).
+`GET /api/v1/catalogs/arka` serves the ARKA analytics catalog, `urn:arka:catalog:analytics:1.9.0`, version `1.9.0`, 29 components. The served document hashes to
+`e2ee8e1dd1dd380c46c17f4e4b63dd12ce3816fc8c0dcd5fa12256f844da5e84`, the value in ARKA's catalogue lock (see [versioning.md](versioning.md)).
 
 ## Where the schemas come from
 
@@ -13,7 +13,7 @@ To take a new ARKA release: replace the JSON, update the version in the file nam
 add or adjust `metadata.py` entries (loading fails if the two disagree on which components exist), run the tests. To check
 for drift against ARKA's working copy: `ARKA_CATALOG_PATH=/path/to/a2ui-analytics-catalog.v1.json pytest tests/test_arka_catalog.py`.
 
-## The ten components
+## The 29 components
 
 | Component | Required | Optional | Platform-owned |
 |---|---|---|---|
@@ -25,8 +25,27 @@ for drift against ARKA's working copy: `ARKA_CATALOG_PATH=/path/to/a2ui-analytic
 | `DataTable` | `caption`, `columns`, `rows` | | |
 | `BarChart` | `title`, `unit`, `bars` | `orientation` (VERTICAL/HORIZONTAL), `drillEvent`, `drillHint` | `drillEvent`, `drillHint` |
 | `LineChart` | `title`, `unit`, `categories`, `series` | `target` | |
+| `DonutChart` | `title`, `unit`, `slices` | | |
+| `WaterfallChart` | `title`, `unit`, `steps` | | |
+| `TreemapChart` | `title`, `unit`, `nodes` | | |
+| `ScatterChart` | `title`, `unit`, `points` | `xLabel`, `yLabel` | |
+| `HeatmapChart` | `title`, `unit`, `cells` | | |
+| `StackedBarChart` | `title`, `unit`, `categories`, `series` | `orientation` (VERTICAL/HORIZONTAL) | |
+| `GaugeChart` | `title`, `unit`, `value`, `max` | `min`, `target` | |
 | `VegaLiteChart` | `title`, `unit`, `mark`, `encoding`, `data` | `description` | |
 | `FlourishChart` | `title`, `visualizationId`, `template` | `description` | |
+| `StoryDeck` | `title`, `steps` | `mode` (CLICK/SCROLL) | |
+| `StoryStep` | `headline`, `caption`, `children` | `notes` | |
+| `BulletChart` | `title`, `unit`, `rows` | | |
+| `RadarChart` | `title`, `unit`, `axes`, `profiles` | | |
+| `PictogramChart` | `title`, `unit`, `perIcon`, `rows` | | |
+| `BubbleChart` | `title`, `unit`, `xLabel`, `yLabel`, `sizeLabel`, `points` | | |
+| `SankeyChart` | `title`, `unit`, `nodes`, `links` | | |
+| `BumpChart` | `title`, `categories`, `series` (no `unit`) | | |
+| `SunburstChart` | `title`, `unit`, `nodes` | | |
+| `BarRaceChart` | `title`, `unit`, `frames` | | |
+| `YouDrawItChart` | `title`, `unit`, `seriesName`, `categories`, `points`, `revealFrom` (integer, minimum 1, literal) | | |
+| `PackedBubbleChart` | `title`, `unit`, `layout` (packed/grouped/beeswarm, literal), `sizeLabel`, `groupLabel`, `valueLabel`, `points` (`{label, size, group, value}`, all strings; `value` only for beeswarm) | | |
 
 Every schema is closed (`unevaluatedProperties: false`): any other property, including the protocol's `weight`,
 `accessibility` and `metadata`, is rejected. Properties typed `DynamicValue` (`highlights`, `rows`, `bars`, ...) accept a literal
@@ -42,7 +61,7 @@ Under `x-catalogService.components.<Name>` and in `GET .../components/{name}`: `
 
 | | `default` | `arka` |
 |---|---|---|
-| Components | 18 official + 3 custom | 10, all ARKA's |
+| Components | 18 official + 3 custom | 29, all ARKA's |
 | `KpiCard` | `label`, `value` (a formatted string), `delta` number, `trend` | `title`, `subtitle`, `highlights` (array of `{label, value}`), `delta` object, `actions` |
 | `DataTable` | `columns` a literal array (no `@path`) | `caption`, `columns` and `rows` may be `@path` bindings |
 | Charts | `RevenueChart` (numbers) | `BarChart`, `LineChart` (exact decimal strings) |

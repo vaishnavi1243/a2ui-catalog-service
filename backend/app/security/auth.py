@@ -66,9 +66,6 @@ class KeyRing:
     def __repr__(self) -> str:
         return f"KeyRing(keys={len(self._entries)})"
 
-    def roles(self) -> set[str]:
-        return {p.role for p in self._entries.values()}
-
     def authenticate(self, key: str) -> Principal | None:
         presented = digest_of(key).encode("ascii")
         found: Principal | None = None

@@ -26,8 +26,13 @@ Every setting is an environment variable with the prefix `CATALOG_` (`backend/ap
 | `CATALOG_WRITE_RATE_WINDOW_SECONDS` | `60` | The window of the rate limit |
 | `CATALOG_CORS_ORIGINS` | empty (no CORS headers) | Comma-separated allowed origins, or `*`. Credentials are never allowed |
 | `CATALOG_ACCESS_LOG` | `true` | One JSON line per request on the `a2ui.access` logger |
+| `CATALOG_MAX_VALIDATE_COMPONENTS` | `5000` | Most components one `validate` request may carry; more is `422 payload_too_large`. Validation costs about 2 ms per component (measured), so this bounds the CPU one request can hold |
+| `CATALOG_ENABLED_CATALOGS` | `default,arka` | Comma-separated catalogues this process serves. `default` is required. `default` alone runs the service without any consumer's catalogue (no `arka` routes, no ARKA store file) |
 
-An invalid value (for example `CATALOG_AUTH_MODE=sometimes`) stops startup with a clear error.
+An invalid value stops startup with a clear error and a non-zero exit code (container exit 1). Beyond types, these are checked: `CATALOG_CATALOG_VERSION` must be SemVer,
+`CATALOG_MAX_BODY_BYTES`, `CATALOG_MAX_VALIDATE_COMPONENTS` and `CATALOG_WRITE_RATE_WINDOW_SECONDS` at least 1, `CATALOG_WRITE_RATE_LIMIT` and `CATALOG_LIVE_MAX_AGE_SECONDS`
+0 or more, `CATALOG_ENABLED_CATALOGS` must include `default` and name only known catalogues. With `CATALOG_AUTH_MODE=disabled` the service logs a WARNING at startup
+(logger `a2ui.startup`) because every route, including writes, `/metrics` and the audit log, is then open.
 
 ## 2. Authentication and roles
 
@@ -207,6 +212,34 @@ docker build -t a2ui-catalog-service .
 docker run -d -p 127.0.0.1:8000:8000 -v catalog-data:/var/lib/a2ui-catalog \
   -e CATALOG_AUTH_MODE=writes -e CATALOG_AUTH_KEYS_FILE=/run/secrets/keys -v "$PWD/keys.json:/run/secrets/keys:ro" a2ui-catalog-service
 ```
+
+### Bootstrapping a new environment (published versions are state, not code)
+
+Published catalogue versions live in `catalog_versions.<catalog>.json` in the data volume. **They are not in the image or the repository** (`data/` is git-ignored and
+docker-ignored). A service started on an empty volume has no published versions: `GET /api/v1/catalogs/arka/versions` is empty and a consumer pinned to
+`1.3.0` gets `404 catalog_version_not_found`. Before pointing consumers at a new environment, restore the version stores from the environment they came from
+(or from a backup), then check the hashes against the consumers' locks:
+
+```bash
+docker volume create catalog-data
+docker run --rm -v catalog-data:/d -v "$PWD/data":/src:ro alpine sh -c \
+  'cp /src/catalog_versions.*.json /src/custom_components*.json /d/ && chown -R 10001:10001 /d && chmod 600 /d/*.json'
+# start the service on that volume, then for every pinned version:
+curl -s http://127.0.0.1:8000/api/v1/catalogs/arka/versions/1.3.0 | python3 -c 'import sys,json; print(json.load(sys.stdin)["sha256"])'
+```
+
+Prefer the verified restore tool to a raw copy. It loads the backup through the normal store loader (a hand-edited snapshot or a duplicate version is refused), merges only
+the versions the target lacks, refuses a version the target holds with different content, is idempotent and writes atomically as the service user. Run it with the service **stopped**: a running service keeps its versions in memory and rewrites the whole file on its next publish or deprecation, which would drop what the tool added. If a version's status differs (the backup says deprecated, the target says published) the target's is kept and the tool says so.
+
+```bash
+docker run --rm -v catalog-data:/var/lib/a2ui-catalog -v "$PWD/data":/backup:ro a2ui-catalog-service:<tag> \
+  python -m app.ops.restore --from /backup/catalog_versions.arka.json --slug arka          # add --dry-run to only report
+```
+
+Exit status 0 is done or nothing to do, 1 refused (nothing written), 2 usage error. Custom-component stores (`custom_components*.json`) are still restored by copying (see above).
+
+The files must be owned by uid 10001 with mode 600 (a root-owned 600 file makes startup fail with a permission error). Verified in the audit: a restored volume served
+`1.3.0`, `1.5.0` and `1.9.0` with the same sha256 as ARKA's lock files, and a fresh volume returned 404 for the older pins ([production-readiness-audit.md](production-readiness-audit.md)).
 
 ## 9. Upgrade and rollback
 

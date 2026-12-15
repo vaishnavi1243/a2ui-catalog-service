@@ -1,6 +1,5 @@
 import json
 
-import pytest
 from a2ui.core.basic_catalog import BasicCatalog
 from a2ui.core.catalog import Catalog
 from jsonschema import Draft202012Validator

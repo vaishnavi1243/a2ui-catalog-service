@@ -3,10 +3,15 @@
 from pathlib import Path
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # <project root>/data, regardless of the directory the service is started from
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[3] / "data"
+
+# The catalogs this service can serve (slug -> built by app/catalog/hub.py). `default` is the generic catalog configured
+# below; it is also what the legacy /api/v1/catalog/... paths address.
+DEFAULT_CATALOG = "default"
 
 
 class Settings(BaseSettings):
@@ -33,10 +38,41 @@ class Settings(BaseSettings):
     write_rate_window_seconds: int = 60
     cors_origins: str = ""  # comma-separated allowed origins; empty = no CORS headers (default), `*` = any
     access_log: bool = True  # one JSON line per request on the `a2ui.access` logger
+    max_validate_components: int = 5000  # a validate request carrying more components is refused with 422 (validation costs ~2 ms per component)
+    enabled_catalogs: str = "default,arka"  # comma-separated slugs served by this process; `default` is required. `default` alone = no ARKA catalog
 
+    @field_validator("catalog_version")
+    @classmethod
+    def _catalog_version_is_semver(cls, value: str) -> str:
+        from app.catalog.semver import is_semver  # local import: keeps this module free of catalog imports at load time
 
-# The catalogs this service can serve (slug -> built by app/catalog/hub.py). `default` is the generic catalog configured
-# above; it is also what the legacy /api/v1/catalog/... paths address.
-DEFAULT_CATALOG = "default"
+        if not is_semver(value):
+            raise ValueError(f"{value!r} is not a semantic version (x.y.z, optional -prerelease and +build)")
+        return value
+
+    @field_validator("max_body_bytes", "max_validate_components", "write_rate_window_seconds")
+    @classmethod
+    def _must_be_positive(cls, value: int) -> int:
+        if value < 1:
+            raise ValueError("must be at least 1")
+        return value
+
+    @field_validator("write_rate_limit", "live_max_age_seconds")
+    @classmethod
+    def _must_not_be_negative(cls, value: int) -> int:
+        if value < 0:
+            raise ValueError("must be 0 or more (0 switches the feature off)")
+        return value
+
+    @field_validator("enabled_catalogs")
+    @classmethod
+    def _catalogs_include_default(cls, value: str) -> str:
+        slugs = [part.strip() for part in value.split(",") if part.strip()]
+        if DEFAULT_CATALOG not in slugs:
+            raise ValueError(f"must include {DEFAULT_CATALOG!r}")
+        if len(set(slugs)) != len(slugs):
+            raise ValueError("lists a catalog more than once")
+        return ",".join(slugs)
+
 
 settings = Settings()

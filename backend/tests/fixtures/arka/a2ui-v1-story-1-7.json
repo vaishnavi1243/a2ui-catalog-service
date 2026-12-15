@@ -1,0 +1,195 @@
+{
+  "$comment": "Message set for the 1.7.0 components (StoryDeck, StoryStep): a deck of two steps whose children are BarChart, KpiCard, LineChart and Text. Every figure is an exact decimal string; values are illustrative.",
+  "story": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-story",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "deck"
+            ]
+          },
+          {
+            "id": "deck",
+            "component": "StoryDeck",
+            "title": {
+              "@path": "/deck/title"
+            },
+            "steps": [
+              "step1",
+              "step2"
+            ],
+            "mode": "CLICK"
+          },
+          {
+            "id": "step1",
+            "component": "StoryStep",
+            "headline": {
+              "@path": "/step1/headline"
+            },
+            "caption": {
+              "@path": "/step1/caption"
+            },
+            "children": [
+              "bar1",
+              "kpi1"
+            ],
+            "notes": {
+              "@path": "/step1/notes"
+            }
+          },
+          {
+            "id": "bar1",
+            "component": "BarChart",
+            "title": {
+              "@path": "/bar1/title"
+            },
+            "unit": {
+              "@path": "/bar1/unit"
+            },
+            "bars": {
+              "@path": "/bar1/bars"
+            }
+          },
+          {
+            "id": "kpi1",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/kpi1/title"
+            },
+            "subtitle": {
+              "@path": "/kpi1/subtitle"
+            },
+            "highlights": {
+              "@path": "/kpi1/highlights"
+            }
+          },
+          {
+            "id": "step2",
+            "component": "StoryStep",
+            "headline": {
+              "@path": "/step2/headline"
+            },
+            "caption": {
+              "@path": "/step2/caption"
+            },
+            "children": [
+              "line2",
+              "text2"
+            ]
+          },
+          {
+            "id": "line2",
+            "component": "LineChart",
+            "title": {
+              "@path": "/line2/title"
+            },
+            "unit": {
+              "@path": "/line2/unit"
+            },
+            "categories": {
+              "@path": "/line2/categories"
+            },
+            "series": {
+              "@path": "/line2/series"
+            }
+          },
+          {
+            "id": "text2",
+            "component": "Text",
+            "text": {
+              "@path": "/text2/text"
+            }
+          }
+        ],
+        "dataModel": {
+          "deck": {
+            "title": "Revenue FY2025: where it came from and how it moved"
+          },
+          "step1": {
+            "headline": "BU-02 leads revenue",
+            "caption": "BU-02 had the highest FY2025 revenue (INR 2475.705 million) and BU-01 the lowest (INR 1420.245 million).",
+            "notes": [
+              {
+                "label": "Spread",
+                "text": "The gap between highest and lowest is INR 1055.46 million."
+              }
+            ]
+          },
+          "bar1": {
+            "title": "Revenue by business unit, FY2025",
+            "unit": "INR million",
+            "bars": [
+              {
+                "label": "BU-01",
+                "value": "1420.245"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705"
+              },
+              {
+                "label": "BU-03",
+                "value": "1903.656"
+              }
+            ]
+          },
+          "kpi1": {
+            "title": "Total revenue",
+            "subtitle": "FY2025 · INR million",
+            "highlights": [
+              {
+                "label": "Total",
+                "value": "INR 5799.606 million"
+              },
+              {
+                "label": "Business units",
+                "value": "3"
+              }
+            ]
+          },
+          "step2": {
+            "headline": "Month by month",
+            "caption": "Revenue by business unit over the first three periods of FY2025."
+          },
+          "line2": {
+            "title": "Monthly revenue, first three periods",
+            "unit": "INR million",
+            "categories": [
+              "FY2025-P01",
+              "FY2025-P02",
+              "FY2025-P03"
+            ],
+            "series": [
+              {
+                "name": "BU-01",
+                "points": [
+                  "106.653",
+                  "101.115",
+                  "108.420"
+                ]
+              },
+              {
+                "name": "BU-02",
+                "points": [
+                  "190.100",
+                  "188.250",
+                  "195.730"
+                ]
+              }
+            ]
+          },
+          "text2": {
+            "text": "Figures are from the Revenue operation for FY2025."
+          }
+        }
+      }
+    }
+  ]
+}

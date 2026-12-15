@@ -1,0 +1,222 @@
+{
+  "$comment": "Message sets for the 1.5.0 components (DonutChart, WaterfallChart, TreemapChart, KpiCard.trend). SHAPE examples only.",
+  "donut": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-donut",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "d"
+            ]
+          },
+          {
+            "id": "d",
+            "component": "DonutChart",
+            "title": {
+              "@path": "/d/title"
+            },
+            "unit": {
+              "@path": "/d/unit"
+            },
+            "slices": {
+              "@path": "/d/slices"
+            }
+          }
+        ],
+        "dataModel": {
+          "d": {
+            "title": "Revenue share by business unit",
+            "unit": "INR million",
+            "slices": [
+              {
+                "label": "BU-01",
+                "value": "1420.245"
+              },
+              {
+                "label": "BU-02",
+                "value": "2475.705"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "waterfall": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-waterfall",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "w"
+            ]
+          },
+          {
+            "id": "w",
+            "component": "WaterfallChart",
+            "title": {
+              "@path": "/w/title"
+            },
+            "unit": {
+              "@path": "/w/unit"
+            },
+            "steps": {
+              "@path": "/w/steps"
+            }
+          }
+        ],
+        "dataModel": {
+          "w": {
+            "title": "Revenue bridge",
+            "unit": "INR million",
+            "steps": [
+              {
+                "label": "FY2024",
+                "value": "1000.000",
+                "kind": "TOTAL"
+              },
+              {
+                "label": "Volume",
+                "value": "120.500",
+                "kind": "CHANGE"
+              },
+              {
+                "label": "Price",
+                "value": "-30.250",
+                "kind": "CHANGE"
+              },
+              {
+                "label": "FY2025",
+                "value": "1090.250",
+                "kind": "TOTAL"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "treemap": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-treemap",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "t"
+            ]
+          },
+          {
+            "id": "t",
+            "component": "TreemapChart",
+            "title": {
+              "@path": "/t/title"
+            },
+            "unit": {
+              "@path": "/t/unit"
+            },
+            "nodes": {
+              "@path": "/t/nodes"
+            }
+          }
+        ],
+        "dataModel": {
+          "t": {
+            "title": "Revenue by product",
+            "unit": "INR million",
+            "nodes": [
+              {
+                "label": "Alpha",
+                "value": "700.500",
+                "group": "BU-01"
+              },
+              {
+                "label": "Beta",
+                "value": "719.745",
+                "group": "BU-01"
+              },
+              {
+                "label": "Gamma",
+                "value": "2475.705"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "kpi_trend": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-kpi-trend",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "k"
+            ]
+          },
+          {
+            "id": "k",
+            "component": "KpiCard",
+            "title": {
+              "@path": "/k/title"
+            },
+            "subtitle": {
+              "@path": "/k/subtitle"
+            },
+            "highlights": {
+              "@path": "/k/highlights"
+            },
+            "trend": {
+              "@path": "/k/trend"
+            }
+          }
+        ],
+        "dataModel": {
+          "k": {
+            "title": "Revenue",
+            "subtitle": "FY2025, INR million",
+            "highlights": [
+              {
+                "label": "Total",
+                "value": "3896.000"
+              }
+            ],
+            "trend": [
+              {
+                "label": "Q1",
+                "value": "900.000"
+              },
+              {
+                "label": "Q2",
+                "value": "1000.500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,15 @@
 # No secrets are baked in: configure with CATALOG_* environment variables and mount the keys file and the data volume.
 FROM python:3.12-slim
 
+# Version metadata. Pass at build time so every image is traceable to a release and a commit:
+#   docker build --build-arg VERSION=1.0.0 --build-arg REVISION=$(git rev-parse --short HEAD) -t a2ui-catalog-service:1.0.0 .
+ARG VERSION=0.0.0-dev
+ARG REVISION=unknown
+LABEL org.opencontainers.image.title="a2ui-catalog-service" \
+      org.opencontainers.image.description="A2UI component catalogue service (FastAPI, file-backed, single instance)" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \

@@ -1,0 +1,217 @@
+{
+  "$comment": "Message sets for the 1.6.0 components (ScatterChart, HeatmapChart, StackedBarChart, GaugeChart). Every figure is an exact decimal string; values are illustrative.",
+  "scatter": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-scatter",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "component": "ScatterChart",
+            "title": {
+              "@path": "/c/title"
+            },
+            "unit": {
+              "@path": "/c/unit"
+            },
+            "points": {
+              "@path": "/c/points"
+            }
+          }
+        ],
+        "dataModel": {
+          "c": {
+            "title": "Revenue against gross margin by business unit",
+            "unit": "INR million / percent",
+            "points": [
+              {
+                "label": "BU-01",
+                "x": "1420.245",
+                "y": "31.2"
+              },
+              {
+                "label": "BU-02",
+                "x": "2475.705",
+                "y": "27.8"
+              },
+              {
+                "label": "BU-03",
+                "x": "980.5",
+                "y": "35.4"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "heatmap": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-heatmap",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "component": "HeatmapChart",
+            "title": {
+              "@path": "/c/title"
+            },
+            "unit": {
+              "@path": "/c/unit"
+            },
+            "cells": {
+              "@path": "/c/cells"
+            }
+          }
+        ],
+        "dataModel": {
+          "c": {
+            "title": "Revenue by business unit and month",
+            "unit": "INR million",
+            "cells": [
+              {
+                "row": "BU-01",
+                "column": "2026-01",
+                "value": "118.4"
+              },
+              {
+                "row": "BU-01",
+                "column": "2026-02",
+                "value": "121.9"
+              },
+              {
+                "row": "BU-02",
+                "column": "2026-01",
+                "value": "205.2"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "stacked": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-stacked",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "component": "StackedBarChart",
+            "title": {
+              "@path": "/c/title"
+            },
+            "unit": {
+              "@path": "/c/unit"
+            },
+            "categories": {
+              "@path": "/c/categories"
+            },
+            "series": {
+              "@path": "/c/series"
+            }
+          }
+        ],
+        "dataModel": {
+          "c": {
+            "title": "Revenue by quarter and business unit",
+            "unit": "INR million",
+            "categories": [
+              "Q1",
+              "Q2"
+            ],
+            "series": [
+              {
+                "name": "BU-01",
+                "points": [
+                  "350.1",
+                  "362.4"
+                ]
+              },
+              {
+                "name": "BU-02",
+                "points": [
+                  "610.0",
+                  "644.8"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "gauge": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-gauge",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "component": "GaugeChart",
+            "title": {
+              "@path": "/c/title"
+            },
+            "unit": {
+              "@path": "/c/unit"
+            },
+            "value": {
+              "@path": "/c/value"
+            },
+            "max": {
+              "@path": "/c/max"
+            }
+          }
+        ],
+        "dataModel": {
+          "c": {
+            "title": "Revenue attainment",
+            "unit": "percent",
+            "value": "87.5",
+            "max": "100"
+          }
+        }
+      }
+    }
+  ]
+}

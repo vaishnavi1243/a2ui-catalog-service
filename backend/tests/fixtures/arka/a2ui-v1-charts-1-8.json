@@ -1,0 +1,439 @@
+{
+  "$comment": "Message sets for the 1.8.0 components (BulletChart, RadarChart, PictogramChart, BubbleChart, SankeyChart, BumpChart, SunburstChart, BarRaceChart, YouDrawItChart): one surface with one instance of each, every data property bound with @path. Every figure is an exact decimal string; values are illustrative.",
+  "charts": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "answer-charts",
+        "catalogId": "urn:arka:catalog:analytics:1.9.0",
+        "sendDataModel": false,
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "bullet",
+              "radar",
+              "picto",
+              "bubble",
+              "flow",
+              "bump",
+              "sun",
+              "race",
+              "guess"
+            ]
+          },
+          {
+            "id": "bullet",
+            "component": "BulletChart",
+            "title": {
+              "@path": "/bullet/title"
+            },
+            "unit": {
+              "@path": "/bullet/unit"
+            },
+            "rows": {
+              "@path": "/bullet/rows"
+            }
+          },
+          {
+            "id": "radar",
+            "component": "RadarChart",
+            "title": {
+              "@path": "/radar/title"
+            },
+            "unit": {
+              "@path": "/radar/unit"
+            },
+            "axes": {
+              "@path": "/radar/axes"
+            },
+            "profiles": {
+              "@path": "/radar/profiles"
+            }
+          },
+          {
+            "id": "picto",
+            "component": "PictogramChart",
+            "title": {
+              "@path": "/picto/title"
+            },
+            "unit": {
+              "@path": "/picto/unit"
+            },
+            "perIcon": {
+              "@path": "/picto/perIcon"
+            },
+            "rows": {
+              "@path": "/picto/rows"
+            }
+          },
+          {
+            "id": "bubble",
+            "component": "BubbleChart",
+            "title": {
+              "@path": "/bubble/title"
+            },
+            "unit": {
+              "@path": "/bubble/unit"
+            },
+            "xLabel": {
+              "@path": "/bubble/xLabel"
+            },
+            "yLabel": {
+              "@path": "/bubble/yLabel"
+            },
+            "sizeLabel": {
+              "@path": "/bubble/sizeLabel"
+            },
+            "points": {
+              "@path": "/bubble/points"
+            }
+          },
+          {
+            "id": "flow",
+            "component": "SankeyChart",
+            "title": {
+              "@path": "/flow/title"
+            },
+            "unit": {
+              "@path": "/flow/unit"
+            },
+            "nodes": {
+              "@path": "/flow/nodes"
+            },
+            "links": {
+              "@path": "/flow/links"
+            }
+          },
+          {
+            "id": "bump",
+            "component": "BumpChart",
+            "title": {
+              "@path": "/bump/title"
+            },
+            "categories": {
+              "@path": "/bump/categories"
+            },
+            "series": {
+              "@path": "/bump/series"
+            }
+          },
+          {
+            "id": "sun",
+            "component": "SunburstChart",
+            "title": {
+              "@path": "/sun/title"
+            },
+            "unit": {
+              "@path": "/sun/unit"
+            },
+            "nodes": {
+              "@path": "/sun/nodes"
+            }
+          },
+          {
+            "id": "race",
+            "component": "BarRaceChart",
+            "title": {
+              "@path": "/race/title"
+            },
+            "unit": {
+              "@path": "/race/unit"
+            },
+            "frames": {
+              "@path": "/race/frames"
+            }
+          },
+          {
+            "id": "guess",
+            "component": "YouDrawItChart",
+            "title": {
+              "@path": "/guess/title"
+            },
+            "unit": {
+              "@path": "/guess/unit"
+            },
+            "seriesName": {
+              "@path": "/guess/seriesName"
+            },
+            "categories": {
+              "@path": "/guess/categories"
+            },
+            "points": {
+              "@path": "/guess/points"
+            },
+            "revealFrom": 3
+          }
+        ],
+        "dataModel": {
+          "bullet": {
+            "title": "Revenue against target by business unit",
+            "unit": "INR million",
+            "rows": [
+              {
+                "label": "BU-01",
+                "actual": "1420.245",
+                "target": "1500",
+                "ranges": [
+                  "1000",
+                  "1300",
+                  "1800"
+                ]
+              },
+              {
+                "label": "BU-02",
+                "actual": "2475.705",
+                "target": "2400",
+                "ranges": [
+                  "1500",
+                  "2200",
+                  "3000"
+                ]
+              }
+            ]
+          },
+          "radar": {
+            "title": "Business unit scorecard",
+            "unit": "percent",
+            "axes": [
+              {
+                "name": "Margin",
+                "max": "100"
+              },
+              {
+                "name": "Growth",
+                "max": "100"
+              },
+              {
+                "name": "Retention",
+                "max": "100"
+              }
+            ],
+            "profiles": [
+              {
+                "name": "BU-01",
+                "values": [
+                  "31.2",
+                  "12.5",
+                  "88.0"
+                ]
+              },
+              {
+                "name": "BU-02",
+                "values": [
+                  "27.8",
+                  "18.1",
+                  "79.4"
+                ]
+              }
+            ]
+          },
+          "picto": {
+            "title": "Orders by region",
+            "unit": "orders",
+            "perIcon": "1000 orders",
+            "rows": [
+              {
+                "label": "North",
+                "value": "3400",
+                "icons": 3,
+                "partial": "0.4"
+              },
+              {
+                "label": "South",
+                "value": "2100",
+                "icons": 2,
+                "partial": "0.1"
+              }
+            ]
+          },
+          "bubble": {
+            "title": "Revenue, margin and headcount by business unit",
+            "unit": "INR million / percent / people",
+            "xLabel": "Revenue",
+            "yLabel": "Gross margin",
+            "sizeLabel": "Headcount",
+            "points": [
+              {
+                "label": "BU-01",
+                "x": "1420.245",
+                "y": "31.2",
+                "size": "120"
+              },
+              {
+                "label": "BU-02",
+                "x": "2475.705",
+                "y": "27.8",
+                "size": "210"
+              }
+            ]
+          },
+          "flow": {
+            "title": "Revenue flow from business unit to channel",
+            "unit": "INR million",
+            "nodes": [
+              {
+                "id": "bu1",
+                "label": "BU-01"
+              },
+              {
+                "id": "bu2",
+                "label": "BU-02"
+              },
+              {
+                "id": "direct",
+                "label": "Direct"
+              },
+              {
+                "id": "partner",
+                "label": "Partner"
+              }
+            ],
+            "links": [
+              {
+                "source": "bu1",
+                "target": "direct",
+                "value": "900.5"
+              },
+              {
+                "source": "bu1",
+                "target": "partner",
+                "value": "519.745"
+              },
+              {
+                "source": "bu2",
+                "target": "direct",
+                "value": "1475.705"
+              },
+              {
+                "source": "bu2",
+                "target": "partner",
+                "value": "1000"
+              }
+            ]
+          },
+          "bump": {
+            "title": "Rank of business units by revenue",
+            "categories": [
+              "Q1",
+              "Q2",
+              "Q3"
+            ],
+            "series": [
+              {
+                "name": "BU-01",
+                "ranks": [
+                  1,
+                  2,
+                  2
+                ]
+              },
+              {
+                "name": "BU-02",
+                "ranks": [
+                  2,
+                  1,
+                  1
+                ]
+              },
+              {
+                "name": "BU-03",
+                "ranks": [
+                  3,
+                  3,
+                  3
+                ]
+              }
+            ]
+          },
+          "sun": {
+            "title": "Revenue by business unit and product",
+            "unit": "INR million",
+            "nodes": [
+              {
+                "id": "all",
+                "parent": null,
+                "label": "All",
+                "value": "3000"
+              },
+              {
+                "id": "bu1",
+                "parent": "all",
+                "label": "BU-01",
+                "value": "1200"
+              },
+              {
+                "id": "bu2",
+                "parent": "all",
+                "label": "BU-02",
+                "value": "1800"
+              },
+              {
+                "id": "p1",
+                "parent": "bu1",
+                "label": "Product A",
+                "value": "700"
+              },
+              {
+                "id": "p2",
+                "parent": "bu1",
+                "label": "Product B",
+                "value": "500"
+              }
+            ]
+          },
+          "race": {
+            "title": "Revenue by business unit over the quarters",
+            "unit": "INR million",
+            "frames": [
+              {
+                "period": "Q1",
+                "entries": [
+                  {
+                    "label": "BU-01",
+                    "value": "350.1"
+                  },
+                  {
+                    "label": "BU-02",
+                    "value": "310.0"
+                  }
+                ]
+              },
+              {
+                "period": "Q2",
+                "entries": [
+                  {
+                    "label": "BU-02",
+                    "value": "344.8"
+                  },
+                  {
+                    "label": "BU-01",
+                    "value": "342.4"
+                  }
+                ]
+              }
+            ]
+          },
+          "guess": {
+            "title": "Can you estimate the next quarters?",
+            "unit": "INR million",
+            "seriesName": "Revenue",
+            "categories": [
+              "Q1",
+              "Q2",
+              "Q3",
+              "Q4"
+            ],
+            "points": [
+              "350.1",
+              "362.4",
+              "371.9",
+              "390.2"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

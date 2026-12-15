@@ -23,9 +23,9 @@ def test_default_mode_adds_only_the_new_headers(tmp_path):
 def test_live_arka_and_default_documents_are_byte_identical_to_the_goldens(tmp_path):
     client, *_ = make_client(tmp_path)
     arka = client.get("/api/v1/catalogs/arka")
-    assert arka.json() == json.loads((GOLDEN / "arka_catalog_1_3_0.json").read_text())
-    assert sha256_of(arka.json()) == "39577a0acfbfe4dcd6573460df76a8d4b470ad80f6193d2943ede819e4da8bc8" == arka.headers["x-catalog-sha256"]
-    assert (arka.headers["x-catalog-slug"], arka.headers["x-catalog-id"], arka.headers["x-catalog-version"]) == ("arka", "urn:arka:catalog:analytics:1.3.0", "1.3.0")
+    assert arka.json() == json.loads((GOLDEN / "arka_catalog_1_9_0.json").read_text())
+    assert sha256_of(arka.json()) == "e2ee8e1dd1dd380c46c17f4e4b63dd12ce3816fc8c0dcd5fa12256f844da5e84" == arka.headers["x-catalog-sha256"]
+    assert (arka.headers["x-catalog-slug"], arka.headers["x-catalog-id"], arka.headers["x-catalog-version"]) == ("arka", "urn:arka:catalog:analytics:1.9.0", "1.9.0")
     default = client.get("/api/v1/catalog")
     assert default.json() == json.loads((GOLDEN / "default_catalog_served.json").read_text())
     assert default.headers["x-catalog-slug"] == "default" and default.headers["x-catalog-version"] == "0.1.0"

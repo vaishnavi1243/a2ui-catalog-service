@@ -73,6 +73,3 @@ class SemVer:
     def __hash__(self) -> int:
         return hash(self.text)
 
-
-def sort_key(text: str) -> SemVer:
-    return SemVer.parse(text)

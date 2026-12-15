@@ -26,7 +26,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-OUTCOMES = ("pending", "success", "denied", "conflict", "error")
 MAX_LIST_LIMIT = 1000
 _CORRUPT_SAMPLE = 20
 

@@ -27,9 +27,9 @@ Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 cd backend
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements-dev.txt
 .venv/bin/uvicorn app.main:app --port 8000          # restart after code changes (no --reload)
-.venv/bin/python -m pytest -q                       # 350 tests (ARKA_CATALOG_PATH=<ARKA catalogue json> also runs the drift check)
+.venv/bin/python -m pytest -q                       # full suite (ARKA_CATALOG_PATH=<ARKA catalogue json> also runs the drift check)
 ```
 
 * Swagger UI http://127.0.0.1:8000/docs, ReDoc `/redoc`, contract `/openapi.json`, health `/health`.
@@ -285,4 +285,4 @@ backend/tests/fixtures/arka  ARKA message sets (verbatim), tests/golden = the ge
 - Custom components are validated against their schemas only; no frontend renders them here (`renderer.frameworks` is empty).
 - Component composition rules, depth limits and similar SDK-internal checks run only as a backstop and are reported once nothing else fails.
 - Registry metadata lives under the non-protocol key `x-catalogService`; the catalog inlines the basic components rather than extending them by `$ref`.
-- File-backed single-instance persistence (see above); no auth, CORS or multi-writer safety. Renderer metadata is not executed or verified.
+- File-backed single-instance persistence (see above), with no multi-writer safety. Authentication is optional and off by default, and CORS is off unless `CATALOG_CORS_ORIGINS` is set (see Production below). Renderer metadata is not executed or verified.

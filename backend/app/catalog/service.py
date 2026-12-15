@@ -140,7 +140,7 @@ class CatalogService:
         versions = CatalogVersions.load(CatalogVersionStore(data_dir, config.slug))
         service = cls(registry, config, store, versions, state)
         if saved:
-            service.validator  # fail fast if the saved definitions cannot produce a loadable catalog
+            _ = service.validator  # fail fast if the saved definitions cannot produce a loadable catalog
         return service
 
     # ---- derived artifacts --------------------------------------------------------------

@@ -20,7 +20,7 @@ REST API for **A2UI v1.0** component catalogs: the generated catalog JSON/schema
 validation, for several independent catalogs served side by side.
 
 * **Catalogs.** `GET /api/v1/catalogs` lists them. `default` is the generic catalog (official Basic Catalog components plus
-  custom ones); `arka` is the ARKA analytics catalog (`urn:arka:catalog:analytics:1.3.0`, ten components). Each has its own id, version,
+  custom ones); `arka` is the ARKA analytics catalog (`urn:arka:catalog:analytics:1.9.0`, 29 components). Each has its own id, version,
   components and custom-component store, so one component name can mean different things in different catalogs.
 * **Selecting a catalog.** Every operation is `/api/v1/catalogs/{catalog}/...`. The original `/api/v1/catalog/...` paths remain
   and always address `default`. Responses carry `X-Catalog-Slug`, `X-Catalog-Id` and `X-Catalog-Version` headers.
@@ -64,14 +64,12 @@ def create_app(settings: Settings | None = None, service: CatalogService | None 
         # Loaded at startup, not import time. A corrupted store raises here and the service refuses to start.
         if hub is None:
             app.state.catalog_hub = CatalogHub.default_set(settings)
-            app.state.catalog_service = app.state.catalog_hub.get(DEFAULT_CATALOG)
         yield
 
     app = FastAPI(title="A2UI Catalog Service", version=settings.catalog_version, description=DESCRIPTION,
                   openapi_tags=TAGS, lifespan=lifespan)
     if hub is not None:
         app.state.catalog_hub = hub
-        app.state.catalog_service = hub.get(hub.default)
     ensure_logging()
     ctx = build_context(settings, lambda: getattr(app.state, "catalog_hub", None))  # raises AuthConfigError: fail closed
     app.state.ops = ctx

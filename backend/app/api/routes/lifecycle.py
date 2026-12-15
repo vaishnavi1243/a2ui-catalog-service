@@ -11,7 +11,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Body, Depends, Request, Response
 
 from app.api.errors import ApiError
-from app.api.routes.deps import _404_CATALOG, _404_COMPONENT, _422, _err, selected_service
+from app.api.routes.deps import _404_CATALOG, _404_COMPONENT, _err, selected_service
 from app.catalog.definitions import DefinitionError
 from app.catalog.models import (
     STATUS_CARD_EXAMPLE,

@@ -1,6 +1,6 @@
 # SPR 1 implementation report
 
-Work area `/Users/vaishnavi/Developer/a2ui-catalog-service-spr1` (a copy of `a2ui-catalog-service`), delivered as a patch against the
+Work area `~/Developer/a2ui-catalog-service-spr1` (a copy of `a2ui-catalog-service`), delivered as a patch against the
 baseline. Contract: [implementation-sequence-and-spr1-contract.md](implementation-sequence-and-spr1-contract.md). No git operation was run.
 
 ## What was built
@@ -88,7 +88,7 @@ None.
 
 ## Patch verification
 
-`/Users/vaishnavi/Developer/spr1.patch` (`diff -ruN`, excluding `.venv`, `__pycache__`, `.pytest_cache`, `data`, `.git`) was applied with
+`~/Developer/spr1.patch` (`diff -ruN`, excluding `.venv`, `__pycache__`, `.pytest_cache`, `data`, `.git`) was applied with
 `patch -p1` (dry run, then real) to a fresh rsync of the baseline: it applied cleanly, the result was identical to the work area, and the
 full suite there, using the baseline venv, gave 547 passed, 1 skipped. The work area's `data/` is identical to the baseline's
 (`custom_components.json` and `custom_components.arka.json`); tests write only to temporary directories.

@@ -6,10 +6,10 @@ Approved 2026-12-02. Nothing is pushed, committed, merged or opened as a PR. Dec
 
 | Order | Unit | Repository | Local base | Work area |
 | --- | --- | --- | --- | --- |
-| 0 | Baseline commit | a2ui-catalog-service | none (user commits the existing tree) | `/Users/vaishnavi/Developer/a2ui-catalog-service` (left untouched) |
-| 1 | SPR 1 immutable versions, hashes, lifecycle, version-specific retrieval and validation | a2ui-catalog-service | baseline | copy at `/Users/vaishnavi/Developer/a2ui-catalog-service-spr1`; delivered as a patch against the baseline (`diff -ruN`), because the baseline has no commit yet |
+| 0 | Baseline commit | a2ui-catalog-service | none (user commits the existing tree) | `~/Developer/a2ui-catalog-service` (left untouched) |
+| 1 | SPR 1 immutable versions, hashes, lifecycle, version-specific retrieval and validation | a2ui-catalog-service | baseline | copy at `~/Developer/a2ui-catalog-service-spr1`; delivered as a patch against the baseline (`diff -ruN`), because the baseline has no commit yet |
 | 2 | SPR 2 production readiness (auth, ETag, observability, audit, ops docs) | a2ui-catalog-service | SPR 1 | later copy `...-spr2` |
-| 3 | ARKA 1 complete A2UI v1.0 catalogue-service integration | arka | `feat/ARKA-326-all-changes-combined` (27a974e2) | new worktree `/Users/vaishnavi/development/arka-worktrees/arka-1-a2ui-catalogue-integration`, branch `feat/ARKA-267-a2ui-catalogue-integration` |
+| 3 | ARKA 1 complete A2UI v1.0 catalogue-service integration | arka | `feat/ARKA-326-all-changes-combined` (27a974e2) | new worktree `~/development/arka-worktrees/arka-1-a2ui-catalogue-integration`, branch `feat/ARKA-267-a2ui-catalogue-integration` |
 
 Why the combined branch is the ARKA 1 base: verified with `git merge-base --is-ancestor`, #108 (web) does NOT contain #105 (Runtime). #105 sits on #103 (Analytics); #108 sits on #101 (renderer). ARKA 1 needs both Runtime and web, and only the combined branch holds both. The PR is therefore reviewed against the combined branch; it retargets to `feat/integrations` only after #105 and #108 merge (user action). No existing PR or branch is touched.
 

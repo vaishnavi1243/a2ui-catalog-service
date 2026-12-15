@@ -24,6 +24,27 @@ def _stamp(response: Response, svc: CatalogService) -> CatalogService:
     return svc
 
 
+def check_validate_size(request: Request, body: Any) -> None:
+    """Refuse a validate request that carries more components than `CATALOG_MAX_VALIDATE_COMPONENTS`. Validation costs
+    about 2 ms per component, so an unbounded count would let one request hold a worker for as long as the body limit allows."""
+    limit = request.app.state.ops.settings.max_validate_components
+    if body.component is not None:
+        return
+    messages = body.payload if isinstance(body.payload, list) else [body.payload]
+    count = 0
+    for message in messages:
+        update = message.get("updateComponents") if isinstance(message, dict) else None
+        components = update.get("components") if isinstance(update, dict) else None
+        if isinstance(components, list):
+            count += len(components)
+    if count > limit:
+        raise ApiError(
+            422, "payload_too_large",
+            f"The request carries {count} components; this service validates at most {limit} per request "
+            "(CATALOG_MAX_VALIDATE_COMPONENTS). Split the surface into parts and validate them with partial=true.",
+        )
+
+
 def get_hub(request: Request) -> CatalogHub:
     return request.app.state.catalog_hub
 
