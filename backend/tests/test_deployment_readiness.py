@@ -115,6 +115,28 @@ def test_versions_whose_catalogue_ids_differ_still_restore(tmp_path):
     assert result.added == ["1.3.0", "1.9.0"]
 
 
+def test_a_status_that_differs_is_reported_and_the_targets_is_kept(tmp_path, capsys):
+    source = published_store(tmp_path, "old", ("1.3.0", "1.9.0"))
+    target = tmp_path / "fresh"
+    restore_versions(source, target, "arka")
+    # the backup says 1.3.0 is deprecated; the target still holds it as published
+    doc = json.loads(source.read_text())
+    doc["versions"][0]["status"] = "deprecated"
+    doc["versions"][0]["deprecation"] = {"reason": "superseded", "deprecated_at": "2026-01-01T00:00:00Z"}
+    source.write_text(json.dumps(doc))
+    result = restore_versions(source, target, "arka")
+    assert result.status_differs == ["1.3.0"] and not result.written
+    assert main(["--from", str(source), "--slug", "arka", "--data-dir", str(target)]) == 0
+    assert "status was kept for 1.3.0" in capsys.readouterr().out
+    assert {r.version: r.status for r in CatalogVersionStore(target, "arka").load()}["1.3.0"] == "published"
+
+
+def test_the_success_message_warns_about_a_running_service(tmp_path, capsys):
+    source = published_store(tmp_path, "old", ("1.3.0",))
+    assert main(["--from", str(source), "--slug", "arka", "--data-dir", str(tmp_path / "fresh")]) == 0
+    assert "no service is running" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("slug", ["", "Arka", "../x", "a b", "-arka"])
 def test_a_bad_slug_is_refused(tmp_path, slug):
     source = published_store(tmp_path, "old", ("1.3.0",))

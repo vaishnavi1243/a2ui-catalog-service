@@ -11,7 +11,8 @@ pinned to an older version gets 404 until its record is restored. This tool merg
 * a source whose documents belong to another catalogue than `--slug` is refused;
 * the merged store is written atomically, so a failure leaves the old file untouched.
 
-Run it with the service stopped (the stores are single-instance files):
+Run it with the service STOPPED (the stores are single-instance files). A running service keeps its versions in memory and
+rewrites the whole file on its next publish or deprecation, which would silently drop what this tool added.
 
     python -m app.ops.restore --from /backup/catalog_versions.arka.json --slug arka [--data-dir DIR] [--dry-run]
 
@@ -41,6 +42,7 @@ class RestoreRefused(Exception):
 class RestoreResult:
     added: list[str] = field(default_factory=list)
     already_present: list[str] = field(default_factory=list)
+    status_differs: list[str] = field(default_factory=list)  # same content, different published/deprecated status: the target's is kept
     written: bool = False
 
 
@@ -91,6 +93,9 @@ def restore_versions(source: Path, data_dir: Path, slug: str, *, dry_run: bool =
         added=[record.version for record in offered if record.version not in held],
         already_present=[record.version for record in offered if record.version in held],
     )
+    result.status_differs = [
+        record.version for record in offered if record.version in held and held[record.version].status != record.status
+    ]
     if result.added and not dry_run:
         merged: list[CatalogVersionRecord] = [*existing, *(record for record in offered if record.version not in held)]
         merged.sort(key=lambda record: SemVer.parse(record.version))
@@ -122,8 +127,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     verb = "would add" if args.dry_run else "added"
     print(f"{verb}: {', '.join(result.added) or 'none'}; already present: {', '.join(result.already_present) or 'none'}")
+    if result.status_differs:
+        print(f"note: the target's status was kept for {', '.join(result.status_differs)} (the backup records a different one)")
     if result.written:
         print(f"wrote {CatalogVersionStore(Path(data_dir), args.slug).path}")
+        print("make sure no service is running on this data directory: a running service would overwrite the file on its next write")
     return 0
 
 

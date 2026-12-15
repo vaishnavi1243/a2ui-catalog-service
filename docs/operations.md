@@ -229,7 +229,7 @@ curl -s http://127.0.0.1:8000/api/v1/catalogs/arka/versions/1.3.0 | python3 -c '
 ```
 
 Prefer the verified restore tool to a raw copy. It loads the backup through the normal store loader (a hand-edited snapshot or a duplicate version is refused), merges only
-the versions the target lacks, refuses a version the target holds with different content, is idempotent and writes atomically as the service user. Run it with the service stopped:
+the versions the target lacks, refuses a version the target holds with different content, is idempotent and writes atomically as the service user. Run it with the service **stopped**: a running service keeps its versions in memory and rewrites the whole file on its next publish or deprecation, which would drop what the tool added. If a version's status differs (the backup says deprecated, the target says published) the target's is kept and the tool says so.
 
 ```bash
 docker run --rm -v catalog-data:/var/lib/a2ui-catalog -v "$PWD/data":/backup:ro a2ui-catalog-service:<tag> \
