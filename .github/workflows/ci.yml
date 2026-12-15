@@ -43,6 +43,12 @@ jobs:
       - name: Image runs as non-root and carries no test tooling
         run: |
           docker run --rm --entrypoint sh a2ui-catalog-service:ci -c 'test "$(id -u)" = 10001 && ! pip list 2>/dev/null | grep -i -E "^(pytest|httpx) "'
+      - name: Compose example is valid
+        run: |
+          mkdir -p secrets && echo '{}' > secrets/catalog-keys.json
+          docker compose -f docker-compose.example.yml config --quiet
+      - name: Restore tool is present in the image
+        run: docker run --rm --entrypoint python a2ui-catalog-service:ci -m app.ops.restore --help
       - name: Container starts and reports ready
         run: |
           docker run -d --name cs -p 127.0.0.1:8000:8000 a2ui-catalog-service:ci

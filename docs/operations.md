@@ -228,6 +228,16 @@ docker run --rm -v catalog-data:/d -v "$PWD/data":/src:ro alpine sh -c \
 curl -s http://127.0.0.1:8000/api/v1/catalogs/arka/versions/1.3.0 | python3 -c 'import sys,json; print(json.load(sys.stdin)["sha256"])'
 ```
 
+Prefer the verified restore tool to a raw copy. It loads the backup through the normal store loader (a hand-edited snapshot or a duplicate version is refused), merges only
+the versions the target lacks, refuses a version the target holds with different content, is idempotent and writes atomically as the service user. Run it with the service stopped:
+
+```bash
+docker run --rm -v catalog-data:/var/lib/a2ui-catalog -v "$PWD/data":/backup:ro a2ui-catalog-service:<tag> \
+  python -m app.ops.restore --from /backup/catalog_versions.arka.json --slug arka          # add --dry-run to only report
+```
+
+Exit status 0 is done or nothing to do, 1 refused (nothing written), 2 usage error. Custom-component stores (`custom_components*.json`) are still restored by copying (see above).
+
 The files must be owned by uid 10001 with mode 600 (a root-owned 600 file makes startup fail with a permission error). Verified in the audit: a restored volume served
 `1.3.0`, `1.5.0` and `1.9.0` with the same sha256 as ARKA's lock files, and a fresh volume returned 404 for the older pins ([production-readiness-audit.md](production-readiness-audit.md)).
 

@@ -87,7 +87,7 @@ ingress/TLS, Kubernetes, CI runner, secrets manager or monitoring stack here, so
 ## E. Remaining blockers and priorities
 
 **Critical (must be handled before consumers depend on the deployment)**
-1. **Published-version state is outside the repository and image.** The six ARKA versions (1.3.0, 1.4.0, 1.5.0, 1.7.0, 1.8.0, 1.9.0) live only in `data/catalog_versions.arka.json` (git-ignored, docker-ignored). A fresh volume serves none: ARKA branches pinned to 1.3.0 or 1.5.0 would get 404. Restore the stores into the new volume (procedure and verification in operations.md section 8); back the volume up. 1.6.0 was never published; ARKA's checked-out pins are 1.3.0, 1.5.0 and 1.9.0.
+1. **Published-version state is outside the repository and image.** The six ARKA versions (1.3.0, 1.4.0, 1.5.0, 1.7.0, 1.8.0, 1.9.0) live only in `data/catalog_versions.arka.json` (git-ignored, docker-ignored). A fresh volume serves none: ARKA branches pinned to 1.3.0 or 1.5.0 would get 404. Restore the stores into the new volume with the verified tool `python -m app.ops.restore` (procedure in operations.md section 8); back the volume up. 1.6.0 was never published; ARKA's checked-out pins are 1.3.0, 1.5.0 and 1.9.0.
 2. **Authentication is off unless configured.** Run `CATALOG_AUTH_MODE=writes` (or `all` once consumers send keys) with a keys file; without it anyone who can reach the service can publish, register, delete, read the audit log and scrape metrics.
 
 **High**
@@ -98,7 +98,7 @@ ingress/TLS, Kubernetes, CI runner, secrets manager or monitoring stack here, so
 7. No image vulnerability scan (OS layer) was run.
 
 **Medium**
-8. No resource requests/limits are defined (measured: ~80 MB RSS idle and after 300 registrations; validation is CPU-bound per request; give at least 1 CPU and 256 MB as a starting point, to be confirmed by your own load test).
+8. The compose example now sets CPU, memory and pid limits (1 CPU, 256 MB, 128 pids); orchestrators other than compose still need their own (measured: ~80 MB RSS idle and after 300 registrations; validation is CPU-bound per request; give at least 1 CPU and 256 MB as a starting point, to be confirmed by your own load test).
 9. No read-side rate limiting and no brute-force throttle for failed authentication; apply at the proxy.
 10. No pagination on component lists; fine at current sizes (91 KB for ~320 components).
 11. Keys are read at startup; rotation needs a restart (a few hundred ms of downtime on a single instance).
