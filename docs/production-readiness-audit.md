@@ -66,7 +66,7 @@ ingress/TLS, Kubernetes, CI runner, secrets manager or monitoring stack here, so
 | Check | Result |
 |---|---|
 | Baseline, before any change | 835 passed, 4 skipped |
-| Final, default environment (`pytest -q`, 138 s) | **875 passed, 5 skipped**, 0 failed, 2 deprecation warnings (Starlette suggests `httpx2`; httpx `content=` notice) |
+| Final at the time of the audit (`pytest -q`, 138 s) | **875 passed, 5 skipped**, 0 failed, 2 deprecation warnings (Starlette suggests `httpx2`; httpx `content=` notice). After the dead-code cleanup and the deployment-readiness work the suite is 897 passed, 5 skipped |
 | The 5 skips | All need an ARKA checkout (`ARKA_ROOT`, `ARKA_CATALOG_PATH`). Run with `ARKA_ROOT=~/development/arka` and `ARKA_CATALOG_PATH=<that checkout's a2ui-analytics-catalog.v1.json>`: `test_arka_catalog.py` + `test_spr1_hash.py` = **375 passed, 0 skipped** (includes the Node check that ARKA's TypeScript `hashCatalogue` equals the service's hash) |
 | New tests | 40 in `tests/test_production_readiness.py` (settings, catalogue selection, validate bounds, hostile bodies, auth posture, Docker and requirements files), plus 1 new env-gated ARKA test and a corrected drift test. Mutation-checked: removing the size check or the SemVer check makes 3 tests fail each |
 | bandit (`-r app`) | No issues (0 low, 0 medium, 0 high) |
@@ -74,7 +74,7 @@ ingress/TLS, Kubernetes, CI runner, secrets manager or monitoring stack here, so
 | ruff (E, F, W, B, S) | Clean after removing 6 unused imports and one useless expression; B008 (FastAPI `Depends`/`Body` defaults) is the framework idiom and was excluded |
 | `docker build` | Succeeded, twice (image `a2ui-catalog-service:audit`); user 10001, 27 installed packages, no test tooling |
 | Hardened `docker run` (`--read-only`, `--cap-drop ALL`, `no-new-privileges`, secret mounted read-only) | Healthy, `/ready` 200 |
-| Dockerfile lint (hadolint), image CVE scan (trivy/grype), compose file run | **Not run** (tools not installed; the compose example was not executed) |
+| Dockerfile lint (hadolint), image CVE scan (trivy/grype), compose stack run | **Not run** (tools not installed). Since the audit: the compose file is validated with `docker compose config` locally and in CI, but the stack has not been started |
 | Load / soak | One short run (above); no soak test, no sustained-load test |
 
 ## D. Changes made
@@ -93,7 +93,7 @@ ingress/TLS, Kubernetes, CI runner, secrets manager or monitoring stack here, so
 **High**
 3. TLS is not terminated by the service: deploy behind a TLS proxy; keys are bearer credentials. Not validated here.
 4. One replica only (no cross-process locking); no HA. A second replica can lose writes.
-5. The CI workflow and the compose example have not been executed; nothing here has run on a CI runner or a clustered platform.
+5. The CI workflow has since run green on a GitHub Actions runner (tests, pip-audit, bandit, image build, non-root check, readiness). The compose example is validated (`docker compose config`) but its stack has not been started; nothing here has run on a clustered platform.
 6. Image reproducibility: base `python:3.12-slim` is a floating tag, pip installs are exact versions but not hash-verified. Pin the base by digest and use `pip --require-hashes` for release builds.
 7. No image vulnerability scan (OS layer) was run.
 

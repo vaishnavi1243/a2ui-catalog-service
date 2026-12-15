@@ -1,7 +1,7 @@
 # A2UI Catalogue Platform — plan and decision log (Phase 0)
 
 Date: 2026-12-02. Status: plan only; no service or ARKA code changed yet. Backup of the service before any edit:
-`/private/tmp/claude-502/-Users-vaishnavi-development-arka/178b853c-9f10-4959-be5c-5da69a01bac3/scratchpad/catalog_service_backup` (85 files). This repo has no commits, so the backup is the only rollback.
+`<scratchpad>/catalog_service_backup` (85 files). This repo has no commits, so the backup is the only rollback.
 
 ## 1. Inspection findings
 

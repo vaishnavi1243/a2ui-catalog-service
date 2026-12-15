@@ -1,5 +1,5 @@
 # Continuous integration for the catalogue service. Every step is a command that has been run locally (see
-# docs/production-readiness-audit.md); this workflow file itself has NOT been executed on a CI runner.
+# docs/production-readiness-audit.md); it has since run green on a GitHub Actions runner (both jobs, pull request 2).
 name: ci
 on:
   pull_request:

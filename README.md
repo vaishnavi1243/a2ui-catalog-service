@@ -285,4 +285,4 @@ backend/tests/fixtures/arka  ARKA message sets (verbatim), tests/golden = the ge
 - Custom components are validated against their schemas only; no frontend renders them here (`renderer.frameworks` is empty).
 - Component composition rules, depth limits and similar SDK-internal checks run only as a backstop and are reported once nothing else fails.
 - Registry metadata lives under the non-protocol key `x-catalogService`; the catalog inlines the basic components rather than extending them by `$ref`.
-- File-backed single-instance persistence (see above); no auth, CORS or multi-writer safety. Renderer metadata is not executed or verified.
+- File-backed single-instance persistence (see above), with no multi-writer safety. Authentication is optional and off by default, and CORS is off unless `CATALOG_CORS_ORIGINS` is set (see Production below). Renderer metadata is not executed or verified.
